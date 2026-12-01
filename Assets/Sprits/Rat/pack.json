@@ -1,0 +1,133 @@
+{
+  "packId": "deepwarren-bestiary-combat-complete",
+  "title": "Deepwarren 01: The Living Dark (sampler: warrenRat)",
+  "displayTitle": "DEEPWARREN SAMPLER · 01 The Living Dark",
+  "tagline": "Twelve dungeon creatures in four true directions, and every one of them strikes, flinches and dies.",
+  "series": {
+    "name": "Deepwarren",
+    "number": 1
+  },
+  "cellSize": 160,
+  "gridVariants": [
+    160
+  ],
+  "gridProvenance": {
+    "160": "native"
+  },
+  "palette": [
+    "#0f2226",
+    "#fdeddb",
+    "#787f8d",
+    "#67caa2",
+    "#f67d40",
+    "#404459",
+    "#59a198",
+    "#fa7285",
+    "#17564d",
+    "#dfb351",
+    "#912a6a",
+    "#c2fadc",
+    "#0b0a09",
+    "#a6a38e",
+    "#f6ecbf",
+    "#070649",
+    "#946b54",
+    "#5f6092",
+    "#201f3b",
+    "#8f8261",
+    "#51164f",
+    "#90303e",
+    "#be497a",
+    "#d4c196",
+    "#bdc2cb",
+    "#453655",
+    "#7a6886",
+    "#d24942",
+    "#65294c",
+    "#8f98b9",
+    "#7ded8e",
+    "#f7f7db",
+    "#e6abc9",
+    "#d9a47c",
+    "#f6f8f5",
+    "#181122",
+    "#554933",
+    "#f9eeac",
+    "#994132",
+    "#2a1136",
+    "#60e5d9",
+    "#296574",
+    "#f07950",
+    "#591f23"
+  ],
+  "directions": [
+    "south",
+    "west",
+    "east",
+    "north"
+  ],
+  "animationDirections": {
+    "strike": [
+      "south",
+      "west",
+      "east"
+    ],
+    "hurt": [
+      "south",
+      "west",
+      "east"
+    ],
+    "death": [
+      "south",
+      "west",
+      "east"
+    ]
+  },
+  "sheetLayout": {
+    "columns": "animation frame index, 0..n-1",
+    "rows": [
+      "south",
+      "west",
+      "east",
+      "north"
+    ],
+    "note": "Row order is down/left/right/up — RPG Maker character-sheet order. frames.json gives every frame's x/y/w/h.",
+    "perAnimationRowsNote": "A sheet is as many rows tall as THAT animation ships facings for THAT character — read pack.json.characterAnimationDirections, then animationDirections, then directions; or just use frames.json, which gives every frame its own x/y/w/h and never needs this."
+  },
+  "animations": {
+    "idle": 1,
+    "walk": 6,
+    "strike": 6,
+    "hurt": 6,
+    "death": 6
+  },
+  "animationKinds": {
+    "idle": "cycle",
+    "walk": "cycle",
+    "strike": "oneshot",
+    "hurt": "cycle",
+    "death": "oneshot"
+  },
+  "heroDirection": "east",
+  "heroAnimation": "strike",
+  "heroFrame": 3,
+  "characters": [
+    "warrenRat"
+  ],
+  "characterRoles": {
+    "warrenRat": "A giant warren rat standing on all four legs, long and low, with a bare trailing tail."
+  },
+  "generator": "PixelLab. Three routes, chosen per BODY PLAN and never per preference (§3a-v2-v: mode 'template' stands a non-humanoid up and draws walk_south as the rear). Bipedal humanoids -> /v2/create-character-with-4-directions on template 'mannequin'. The quadruped -> template 'dog'. Amorphous and non-standard plans (beetle, cube, roper, eyeTyrant) -> the authored chain of §3a-v2-viii-a: pixflux base --dir east, then an AUTHORED south seeded by subjects.south with --color-image <east.png>, NEVER /rotate --to south (which returned three-quarter views on barnCat and brownBear on BOTH rolls, §3a-v2-x). The mimic -> the v2 OBJECT surface POST /v2/create-1-direction-object -> select-frames -> objects/{id}/animations (§3a-v2-0a-ii). Every walk/strike/hurt/death is KEYED v3, one call PER DIRECTION, --start-frame the SHIPPED idle (§3a-v2-xv: with no custom_start_frame v3 animates the server's stored idle, so a facing repaired on disk animates the OLD art). deshadow --apply and normalise_canvas --apply run LAST.",
+  "sampledFrom": {
+    "packId": "deepwarren-bestiary-combat-complete",
+    "title": "Deepwarren 01: The Living Dark",
+    "url": "https://csaf.itch.io/deepwarren-01-the-living-dark",
+    "paidOnlyAnimations": [],
+    "note": "Byte copies of warrenRat's files at 160x160 from the paid pack; that pack also carries the rest of its cast and the 80x80 grid.",
+    "demoCut": {
+      "files": 87,
+      "ofPaidPackFiles": 2068,
+      "percent": 4.2
+    }
+  }
+}

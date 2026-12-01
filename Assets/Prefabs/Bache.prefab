@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6289834072584569350}
   - component: {fileID: 7387383549535365890}
   - component: {fileID: 6456418111812151895}
+  - component: {fileID: -3770203671092884888}
   m_Layer: 0
   m_Name: Bache
   m_TagString: Bache
@@ -80,10 +81,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.16981131, g: 0.11614452, b: 0.11614452, a: 1}
+  m_Sprite: {fileID: 3139174401749188843, guid: 7c845865863602a468e30ce4c8ac5509, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -122,7 +123,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -130,11 +131,26 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.03125, y: 1.03125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.5, y: 0.5}
   m_EdgeRadius: 0
+--- !u!114 &-3770203671092884888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2115677252845142313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72eeec4bc4a35c04b8ae1ead36e31492, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bache
+  estaTapado: 0
+  spriteTapado: {fileID: 8075665404001802468, guid: 2628e183a023e9b4cbf859b27f73085a, type: 3}
+  colorTapado: {r: 0.55, g: 0.55, b: 0.55, a: 1}

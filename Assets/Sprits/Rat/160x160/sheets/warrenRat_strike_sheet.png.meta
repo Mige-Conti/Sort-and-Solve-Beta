@@ -1,0 +1,611 @@
+fileFormatVersion: 2
+guid: 073d7e60529231447b5d53de99ffea0b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6178012706886654482
+    second: warrenRat_strike_sheet_0
+  - first:
+      213: -1348845802671387631
+    second: warrenRat_strike_sheet_1
+  - first:
+      213: -1472418553223633035
+    second: warrenRat_strike_sheet_2
+  - first:
+      213: -8947181941014901543
+    second: warrenRat_strike_sheet_3
+  - first:
+      213: 3019304744420328862
+    second: warrenRat_strike_sheet_4
+  - first:
+      213: 2036741164750520232
+    second: warrenRat_strike_sheet_5
+  - first:
+      213: -990954402869775620
+    second: warrenRat_strike_sheet_6
+  - first:
+      213: -5238935631605097874
+    second: warrenRat_strike_sheet_7
+  - first:
+      213: 4840791440629674377
+    second: warrenRat_strike_sheet_8
+  - first:
+      213: 1976648008594840534
+    second: warrenRat_strike_sheet_9
+  - first:
+      213: -3882676242763700037
+    second: warrenRat_strike_sheet_10
+  - first:
+      213: 5584866444621549971
+    second: warrenRat_strike_sheet_11
+  - first:
+      213: 8178558000857402662
+    second: warrenRat_strike_sheet_12
+  - first:
+      213: 1536365351004817380
+    second: warrenRat_strike_sheet_13
+  - first:
+      213: 5328575910585598497
+    second: warrenRat_strike_sheet_14
+  - first:
+      213: -5083488578927933571
+    second: warrenRat_strike_sheet_15
+  - first:
+      213: 1618654729565288484
+    second: warrenRat_strike_sheet_16
+  - first:
+      213: 5162459942879065945
+    second: warrenRat_strike_sheet_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 324
+        width: 70
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee5eb24fc2a434aa0800000000000000
+      internalID: -6178012706886654482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 324
+        width: 70
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ccef293efe74de0800000000000000
+      internalID: -1348845802671387631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 324
+        width: 70
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5772966802be09be0800000000000000
+      internalID: -1472418553223633035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 324
+        width: 70
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc4409cd6935d380800000000000000
+      internalID: -8947181941014901543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 324
+        width: 70
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9543d70ba9b6e920800000000000000
+      internalID: 3019304744420328862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 324
+        width: 70
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afbe585c45f34c10800000000000000
+      internalID: 2036741164750520232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 164
+        width: 71
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf2765c883c6f32f0800000000000000
+      internalID: -990954402869775620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 164
+        width: 71
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6a9a05dccf8b47b0800000000000000
+      internalID: -5238935631605097874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 164
+        width: 71
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981bb7aea22fd2340800000000000000
+      internalID: 4840791440629674377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 164
+        width: 72
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db574e14e67e6b10800000000000000
+      internalID: 1976648008594840534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 164
+        width: 74
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb8a83c4786fd1ac0800000000000000
+      internalID: -3882676242763700037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 164
+        width: 74
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3919aa5017e618d40800000000000000
+      internalID: 5584866444621549971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 4
+        width: 72
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62dc8008b23108170800000000000000
+      internalID: 8178558000857402662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 4
+        width: 72
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e74cdf8524425510800000000000000
+      internalID: 1536365351004817380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 4
+        width: 75
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12288250f87e2f940800000000000000
+      internalID: 5328575910585598497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 4
+        width: 77
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d77ce392212d379b0800000000000000
+      internalID: -5083488578927933571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 4
+        width: 77
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428beb986ed967610800000000000000
+      internalID: 1618654729565288484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_strike_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 4
+        width: 77
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9577d7657fdb4a740800000000000000
+      internalID: 5162459942879065945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      warrenRat_strike_sheet_0: -6178012706886654482
+      warrenRat_strike_sheet_1: -1348845802671387631
+      warrenRat_strike_sheet_10: -3882676242763700037
+      warrenRat_strike_sheet_11: 5584866444621549971
+      warrenRat_strike_sheet_12: 8178558000857402662
+      warrenRat_strike_sheet_13: 1536365351004817380
+      warrenRat_strike_sheet_14: 5328575910585598497
+      warrenRat_strike_sheet_15: -5083488578927933571
+      warrenRat_strike_sheet_16: 1618654729565288484
+      warrenRat_strike_sheet_17: 5162459942879065945
+      warrenRat_strike_sheet_2: -1472418553223633035
+      warrenRat_strike_sheet_3: -8947181941014901543
+      warrenRat_strike_sheet_4: 3019304744420328862
+      warrenRat_strike_sheet_5: 2036741164750520232
+      warrenRat_strike_sheet_6: -990954402869775620
+      warrenRat_strike_sheet_7: -5238935631605097874
+      warrenRat_strike_sheet_8: 4840791440629674377
+      warrenRat_strike_sheet_9: 1976648008594840534
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

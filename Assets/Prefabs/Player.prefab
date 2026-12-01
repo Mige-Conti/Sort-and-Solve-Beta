@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2099164414694546594}
   - component: {fileID: 8603842427192023965}
   - component: {fileID: 2941158973810390644}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -85,8 +85,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  m_Color: {r: 0.9528302, g: 0.8460863, b: 0.5258544, a: 1}
+  m_Sprite: {fileID: -4319406643409949196, guid: 151a70a1a04f5f24a9a526e294d41589, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -160,7 +160,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.65625, y: 0.90625}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -234,6 +234,10 @@ MonoBehaviour:
   capaBasura:
     serializedVersion: 2
     m_Bits: 8
+  capaObstaculos:
+    serializedVersion: 2
+    m_Bits: 64
+  radioChequeo: 0.2
   fuerzaEmpuje: 6
   tiempoEmpuje: 0.2
 --- !u!95 &2941158973810390644

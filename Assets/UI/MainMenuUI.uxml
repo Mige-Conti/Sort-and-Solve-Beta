@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=1a98d597ec65b204f8100a9bf88b7178&amp;type=3#MainMenuStyle"/>
-    <ui:VisualElement name="Fondo" style="flex-grow: 1; width: 100%; height: 100%; justify-content: center; align-items: center; background-image: url(&quot;project://database/Assets/Sprits/Fondo_Menu_3.jpg?fileID=6171542017082076169&amp;guid=d94a9f9cf6f4170468eba4779e313c7e&amp;type=3#Fondo_Menu_3_0&quot;); -unity-background-scale-mode: scale-and-crop; position: absolute;"/>
+    <ui:VisualElement name="Fondo" style="flex-grow: 1; width: 100%; height: 100%; justify-content: center; align-items: center; background-image: url(&quot;project://database/Assets/UI/RT_FondoMenu.renderTexture?fileID=8400000&amp;guid=dfc0d16649d86674a87bfd65b34f6dae&amp;type=2#RT_FondoMenu&quot;); -unity-background-scale-mode: scale-and-crop; position: absolute;"/>
     <ui:VisualElement name="ContenedorPrincipal" style="flex-grow: 1; align-self: flex-start; align-items: flex-start; width: 40%; justify-content: center; position: relative;">
         <ui:VisualElement name="Logo" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprits/Logo2.1.png?fileID=21300000&amp;guid=986b9e415fb59794685ba835b5048148&amp;type=3#Logo2.1&quot;); position: relative; align-items: flex-start;"/>
         <ui:VisualElement name="MenuBotones" style="flex-grow: 1; width: 350px; background-size: 100% 100%; align-self: auto; justify-content: center; align-items: flex-start;">
@@ -21,6 +21,35 @@
             <ui:Slider label="Música" value="100" high-value="100" name="SldVolumenMusica"/>
             <ui:Slider label="Efectos" value="100" high-value="100" name="SldVolumenEfectos"/>
             <ui:Button text="Volver" name="BtnVolverAjustes"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="PanelSelectorMundos">
+        <ui:VisualElement name="CabeceraSelector">
+            <ui:Label text="SELECTOR DE MUNDOS" name="TituloSelector"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="ContenedorTarjetaMundo">
+            <ui:VisualElement name="TarjetaMundo">
+                <ui:VisualElement name="ColumnaIzquierdaMundo">
+                    <ui:Label text="Mundo 1" name="TxtNombreMundo"/>
+                    <ui:VisualElement name="MarcoVisorMundo">
+                        <ui:VisualElement name="VisorMundoAnimado"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="ColumnaDerechaMundo">
+                    <ui:Label text="Nivel" name="LblTituloNiveles"/>
+                    <ui:VisualElement name="ListaBotonesNivel">
+                        <ui:Button text="Nivel 1" name="BtnNivel1" class="btn-nivel-mundo"/>
+                        <ui:Button text="Nivel 2" name="BtnNivel2" class="btn-nivel-mundo"/>
+                        <ui:Button text="Nivel 3" name="BtnNivel3" class="btn-nivel-mundo"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="ContenedorSiguienteMundo">
+                        <ui:Button text="→" name="BtnSiguienteMundo"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="PieSelectorMundos">
+            <ui:Button text="Volver" name="BtnVolverMundos"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

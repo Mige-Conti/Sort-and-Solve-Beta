@@ -13,6 +13,7 @@ TagManager:
   - Piedra
   - Acido
   - Enemigo
+  - TachoVerde
   layers:
   - Default
   - TransparentFX
@@ -20,8 +21,8 @@ TagManager:
   - Basura
   - Water
   - UI
-  - 
-  - 
+  - Muros
+  - Player
   - 
   - 
   - 

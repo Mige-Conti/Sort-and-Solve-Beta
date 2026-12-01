@@ -1,46 +1,151 @@
+using System.Collections;
 using UnityEngine;
 
 public class InterruptorPresion : MonoBehaviour
 {
+    [Header("Sprites del Interruptor")]
+    public Sprite spriteApagado;
+    public Sprite spriteEncendido;
+
     [Header("Conexión Lógica")]
-    [Tooltip("Arrastra aquí el objeto de la Puerta que este interruptor debe abrir")]
+    [Tooltip("Puertas animadas con PuertaSeguridad controladas por este interruptor")]
+    public PuertaSeguridad[] puertasConectadas;
+
+    [Tooltip("Compatibilidad previa: objeto de puerta asociado si no usa puertasConectadas")]
     public GameObject puertaAsociada;
 
-    private int objetosSobrePlaca = 0; // Contador por si el jugador y el bloque están encima al mismo tiempo
+    [Header("Feedback Visual")]
+    public float duracionRebote = 0.12f;
+    public float intensidadRebote = 0.12f;
 
-    // Detectamos cuando algo pesado entra a la placa
-    void OnTriggerEnter2D(Collider2D collision)
+    private int objetosEncima = 0;
+    private SpriteRenderer spriteRenderer;
+    private Vector3 escalaOriginal;
+    private Coroutine corutinaRebote;
+
+    private void Awake()
     {
-        if (collision.CompareTag("Player") || collision.CompareTag("Basura") || collision.CompareTag("Piedra"))
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        escalaOriginal = transform.localScale;
+
+        if (spriteRenderer != null && spriteApagado != null)
         {
-            objetosSobrePlaca++;
-            ActualizarEstadoPuerta();
+            spriteRenderer.sprite = spriteApagado;
         }
     }
 
-    // Detectamos cuando el objeto se baja de la placa
-    void OnTriggerExit2D(Collider2D collision)
+    // Detectamos cuando un objeto válido entra sobre la placa
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player") || collision.CompareTag("Basura") || collision.CompareTag("Piedra"))
-        {
-            objetosSobrePlaca--;
-            ActualizarEstadoPuerta();
-        }
+        if (!EsObjetoActivador(collision)) return;
+
+        bool estabaApagado = objetosEncima == 0;
+        objetosEncima++;
+        ActualizarEstado(estabaApagado);
     }
 
-    void ActualizarEstadoPuerta()
+    // Detectamos cuando un objeto válido sale de la placa
+    private void OnTriggerExit2D(Collider2D collision)
     {
-        // Si hay al menos 1 objeto pisando el interruptor, la puerta desaparece (se desactiva)
-        if (objetosSobrePlaca > 0)
+        if (!EsObjetoActivador(collision)) return;
+
+        objetosEncima = Mathf.Max(0, objetosEncima - 1);
+        ActualizarEstado(false);
+    }
+
+    private static bool EsObjetoActivador(Collider2D other)
+    {
+        return other.CompareTag("Player")
+            || other.CompareTag("Basura")
+            || other.CompareTag("Piedra")
+            || other.GetComponent<GridBlockMovement>() != null;
+    }
+
+    private void ActualizarEstado(bool acabaDePresionarse)
+    {
+        bool presionado = objetosEncima > 0;
+
+        // Actualizar visual del interruptor
+        if (spriteRenderer != null)
         {
-            puertaAsociada.SetActive(false);
+            if (presionado && spriteEncendido != null)
+            {
+                spriteRenderer.sprite = spriteEncendido;
+            }
+            else if (!presionado && spriteApagado != null)
+            {
+                spriteRenderer.sprite = spriteApagado;
+            }
+        }
+
+        if (presionado && acabaDePresionarse && gameObject.activeInHierarchy)
+        {
+            if (corutinaRebote != null)
+            {
+                StopCoroutine(corutinaRebote);
+            }
+            corutinaRebote = StartCoroutine(RutinaReboteVisual());
+        }
+        else if (!presionado)
+        {
+            if (corutinaRebote != null)
+            {
+                StopCoroutine(corutinaRebote);
+                corutinaRebote = null;
+            }
+            transform.localScale = escalaOriginal;
+        }
+
+        // Actualizar puertas conectadas (PuertaSeguridad[])
+        if (puertasConectadas != null)
+        {
+            for (int i = 0; i < puertasConectadas.Length; i++)
+            {
+                if (puertasConectadas[i] != null)
+                {
+                    puertasConectadas[i].SetAbierta(presionado);
+                }
+            }
+        }
+
+        // Mantener compatibilidad con la referencia GameObject previa
+        if (puertaAsociada != null)
+        {
+            if (puertaAsociada.TryGetComponent(out PuertaSeguridad puertaLegacy))
+            {
+                puertaLegacy.SetAbierta(presionado);
+            }
+            else
+            {
+                puertaAsociada.SetActive(!presionado);
+            }
+        }
+
+        if (presionado)
+        {
             Debug.Log("Interruptor presionado: Puerta Abierta");
         }
-        // Si no hay nada pisando, la puerta vuelve a aparecer
         else
         {
-            puertaAsociada.SetActive(true);
             Debug.Log("Interruptor liberado: Puerta Cerrada");
         }
+    }
+
+    private IEnumerator RutinaReboteVisual()
+    {
+        float duracion = Mathf.Max(0.01f, duracionRebote);
+        float tiempo = 0f;
+
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracion);
+            float factor = 1f - Mathf.Sin(t * Mathf.PI) * intensidadRebote;
+            transform.localScale = escalaOriginal * factor;
+            yield return null;
+        }
+
+        transform.localScale = escalaOriginal;
+        corutinaRebote = null;
     }
 }

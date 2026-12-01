@@ -1,0 +1,62 @@
+DEEPWARREN SAMPLER
+Asset Licence
+
+Copyright (c) 2026 Core Systems Asset Factory
+All rights reserved.
+
+
+1. WHAT YOU MAY DO
+
+   This sampler is free. You may use these assets in an unlimited number of
+   projects, personal or commercial, including games and other products that
+   you sell. No royalty is owed and no attribution is required (though it is
+   always welcome).
+
+   You may modify the assets (recolour them, re-cut them, extend them, animate
+   them further) and use the results under the same terms.
+
+   You may use them in a project made by a team, and in a project distributed on
+   any storefront.
+
+
+2. WHAT YOU MAY NOT DO
+
+   You may not resell, redistribute, sublicense or give away the assets
+   themselves, in original or modified form, as an asset pack, asset library,
+   template, or any other product whose substance is the assets. That includes
+   re-uploading this free sampler. Share the link to its itch.io page instead.
+
+   The distinction is simple: shipping a GAME that contains these sprites is
+   exactly what they are for. Shipping the SPRITES is not.
+
+   You may not use the assets to train a machine-learning model.
+
+
+3. AI DISCLOSURE
+
+   The artwork in this sampler IS GENERATED WITH AN AI IMAGE MODEL. Every sprite
+   was produced with PixelLab, a pixel-art diffusion model, under a paid plan
+   whose terms grant commercial rights to the output. The generated art was then
+   palette-locked and cut to each grid size by tooling written by Core Systems
+   Asset Factory, whose source code was itself written with AI assistance.
+
+   The itch.io page for this sampler carries itch's Generative AI tag with the
+   Code and Graphics boxes ticked.
+
+
+4. WHERE THE FILES COME FROM
+
+   Every image in this download is a byte-for-byte copy of a file in the paid
+   Deepwarren pack its folder is named after. Those packs are sold under these
+   same terms.
+
+
+5. NO WARRANTY
+
+   THE ASSETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE ASSETS OR THE USE OR OTHER DEALINGS IN THE
+   ASSETS.

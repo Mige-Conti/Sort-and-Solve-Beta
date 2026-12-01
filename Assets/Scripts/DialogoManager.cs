@@ -7,9 +7,10 @@ using UnityEngine.UIElements;
 [System.Serializable]
 public class LineaDialogo
 {
-    [TextArea(2, 5)] // Esto hace que el cuadro de texto en Unity sea más grande para escribir cómodo
+    [TextArea(2, 4)]
     public string texto;
-    public Sprite poseKate; // Aquí arrastraremos la cara feliz, seria, asustada, etc.
+    public Sprite expresionKate; // (Conserva el nombre exacto que ya usas)
+    public AudioClip vozKate;    // NUEVO: Arrastra aquí el .wav/.ogg/.mp3 de esta línea
 }
 
 public class DialogoManager : MonoBehaviour
@@ -18,12 +19,22 @@ public class DialogoManager : MonoBehaviour
     public List<LineaDialogo> guion;
     public float velocidadTipeo = 0.03f; // Tiempo entre cada letra
 
+    [Header("Audio de Voz")]
+    public AudioSource voiceSource;
+    public AudioSource bgmSource; // Opcional: arrastra el AudioSource de música del nivel
+    [Range(0.1f, 1f)]
+    public float multiplicadorMusicaAlHablar = 0.45f;
+    private float volumenMusicaOriginal = 1f;
+
+    // NUEVO: Propiedad para saber si hay un diálogo o pista activa
+    public bool EstaMostrandoDialogo { get; private set; }
+
     private UIDocument uiDocument;
     private VisualElement panelDialogo;
     private VisualElement retratoKate;
     private Label txtMensaje;
     private Button btnAvanzar;
-    private Label txtIndicador; // Variable agregada para el indicador
+    private Label txtIndicador;
 
     private int indiceLinea = 0;
     private bool escribiendo = false;
@@ -56,13 +67,33 @@ public class DialogoManager : MonoBehaviour
         else
         {
             panelDialogo.style.display = DisplayStyle.None; // Ocultamos si no hay diálogo
+            EstaMostrandoDialogo = false;
         }
+    }
+
+    // NUEVO: Disparador de pistas externo
+    public void MostrarPista(LineaDialogo[] lineasPista)
+    {
+        if (lineasPista == null || lineasPista.Length == 0 || EstaMostrandoDialogo) return;
+
+        // Convertimos el arreglo a List para que coincida con el tipo de 'guion'
+        guion = new List<LineaDialogo>(lineasPista);
+        IniciarDialogo();
     }
 
     public void IniciarDialogo()
     {
+        EstaMostrandoDialogo = true; // NUEVO: Bloquea reinicios mientras se lee
         panelDialogo.style.display = DisplayStyle.Flex;
         indiceLinea = 0;
+
+        // Bajamos suavemente la música al iniciar el diálogo (Audio Ducking)
+        if (bgmSource != null)
+        {
+            volumenMusicaOriginal = bgmSource.volume;
+            bgmSource.volume = volumenMusicaOriginal * multiplicadorMusicaAlHablar;
+        }
+
         MostrarLineaActual();
 
         // Opcional: Podríamos buscar al Player y desactivar su script de movimiento aquí
@@ -73,13 +104,24 @@ public class DialogoManager : MonoBehaviour
     {
         LineaDialogo lineaActual = guion[indiceLinea];
 
-        // 1. Actualizamos la pose de Kate si se asignó una
-        if (lineaActual.poseKate != null)
+        // 1. Actualizamos la expresión de Kate si se asignó una
+        if (lineaActual.expresionKate != null)
         {
-            retratoKate.style.backgroundImage = new StyleBackground(lineaActual.poseKate);
+            retratoKate.style.backgroundImage = new StyleBackground(lineaActual.expresionKate);
         }
 
-        // 2. Iniciamos el tipeado letra por letra
+        // 2. Cortamos cualquier voz previa y reproducimos la nueva línea
+        if (voiceSource != null)
+        {
+            voiceSource.Stop();
+            if (lineaActual.vozKate != null)
+            {
+                voiceSource.clip = lineaActual.vozKate;
+                voiceSource.Play();
+            }
+        }
+
+        // 3. Iniciamos el tipeado letra por letra
         if (rutinaEscribir != null) StopCoroutine(rutinaEscribir);
         rutinaEscribir = StartCoroutine(EfectoMaquinaDeEscribir(lineaActual.texto));
     }
@@ -136,6 +178,11 @@ public class DialogoManager : MonoBehaviour
     private void FinalizarDialogo()
     {
         panelDialogo.style.display = DisplayStyle.None;
+        EstaMostrandoDialogo = false; // NUEVO: Permite volver a activar pistas o diálogos
+
+        // Detenemos la voz y restauramos el volumen original de la música
+        if (voiceSource != null) voiceSource.Stop();
+        if (bgmSource != null) bgmSource.volume = volumenMusicaOriginal;
 
         // Opcional: Reactivar el script de movimiento
         // GameObject.FindGameObjectWithTag("Player").GetComponent<MovimientoJugador>().enabled = true;

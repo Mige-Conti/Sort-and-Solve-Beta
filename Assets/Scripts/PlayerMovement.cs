@@ -10,13 +10,15 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f;
     public InputAction moveAction;
 
-    [Header("Detección de Interacción")]
-    public LayerMask capaBasura;
+    [Header("Detección de Colisiones y Cuadrícula")]
+    public LayerMask capaBasura;     // SOLO la capa "Basura"
+    public LayerMask capaObstaculos; // SOLO la capa "Muros" (NUNCA incluir Player ni Basura)
+    public float radioChequeo = 0.2f;
 
-    [Header("Configuración de Daño (Knockback)")] // NUEVO: Las variables que faltaban
+    [Header("Configuración de Daño (Knockback)")]
     public float fuerzaEmpuje = 6f;
     public float tiempoEmpuje = 0.2f;
-    private bool estaSiendoEmpujado = false; // Bloquea el control al recibir daño
+    private bool estaSiendoEmpujado = false;
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -26,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        rb.position = AjustarACuadricula(rb.position);
     }
 
     void OnEnable() { moveAction.Enable(); }
@@ -33,8 +36,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        // Si ya se está moviendo por la cuadrícula O está saliendo volando por daño, no hacemos nada
-        if (isMoving || estaSiendoEmpujado) return;
+        if (isMoving || estaSiendoEmpujado || Time.timeScale == 0f) return;
 
         Vector2 rawInput = moveAction.ReadValue<Vector2>();
         Vector2 movement = Vector2.zero;
@@ -48,13 +50,51 @@ public class PlayerMovement : MonoBehaviour
         {
             animator.SetFloat("MoveX", movement.x);
             animator.SetFloat("MoveY", movement.y);
-            animator.SetFloat("Speed", 1f);
 
-            // EL RADAR: Disparamos un rayo invisible 1 casilla hacia la dirección que queremos ir
-            RaycastHit2D hit = Physics2D.Raycast(rb.position, movement, 1f, capaBasura);
+            Vector2 posicionBase = AjustarACuadricula(rb.position);
+            Vector2 targetPos = posicionBase + movement;
 
-            if (hit.collider != null)
+            // 1. Si hay un muro o un bache abierto en la casilla destino, no avanzamos
+            if (Physics2D.OverlapCircle(targetPos, radioChequeo, capaObstaculos) != null || ObtenerBacheAbierto(targetPos) != null)
             {
+                DetenerAnimaciones();
+                rb.MovePosition(posicionBase);
+                return;
+            }
+
+            // 2. Comprobamos si hay una caja de basura o piedra en la casilla destino
+            Collider2D basuraCol = Physics2D.OverlapCircle(targetPos, radioChequeo, capaBasura);
+            Transform cajaAEmujar = null;
+            Vector2 destinoCaja = Vector2.zero;
+            Bache bacheARellenar = null;
+
+            if (basuraCol != null)
+            {
+                destinoCaja = targetPos + movement;
+                GridBlockMovement bloque = basuraCol.GetComponent<GridBlockMovement>();
+                Bache bacheEnDestino = ObtenerBacheAbierto(destinoCaja);
+
+                if (bacheEnDestino != null)
+                {
+                    if (bloque == null || !bloque.esPiedra)
+                    {
+                        // La basura normal no puede pasar sobre baches abiertos
+                        DetenerAnimaciones();
+                        rb.MovePosition(posicionBase);
+                        return;
+                    }
+
+                    bacheARellenar = bacheEnDestino;
+                }
+
+                if (EstaBloqueadoParaCaja(destinoCaja, bacheARellenar))
+                {
+                    DetenerAnimaciones();
+                    rb.MovePosition(posicionBase);
+                    return;
+                }
+
+                cajaAEmujar = basuraCol.transform;
                 animator.SetBool("IsPushing", true);
             }
             else
@@ -62,68 +102,125 @@ public class PlayerMovement : MonoBehaviour
                 animator.SetBool("IsPushing", false);
             }
 
-            StartCoroutine(MoveToGridPosition(movement));
+            animator.SetFloat("Speed", 1f);
+            StartCoroutine(MoveToGridPosition(posicionBase, targetPos, cajaAEmujar, targetPos, destinoCaja, bacheARellenar));
         }
         else
         {
-            animator.SetFloat("Speed", 0f);
-            animator.SetBool("IsPushing", false);
+            DetenerAnimaciones();
         }
     }
 
-    private IEnumerator MoveToGridPosition(Vector2 direction)
+    private void DetenerAnimaciones()
+    {
+        animator.SetFloat("Speed", 0f);
+        animator.SetBool("IsPushing", false);
+    }
+
+    private Bache ObtenerBacheAbierto(Vector2 posicion)
+    {
+        Collider2D[] hits = Physics2D.OverlapCircleAll(posicion, radioChequeo);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Bache bache = hits[i].GetComponent<Bache>();
+            if (bache != null && !bache.estaTapado)
+            {
+                return bache;
+            }
+        }
+        return null;
+    }
+
+    private bool EstaBloqueadoParaCaja(Vector2 destino, Bache bachePermitido)
+    {
+        Collider2D[] hits = Physics2D.OverlapCircleAll(destino, radioChequeo, capaObstaculos | capaBasura);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            if (bachePermitido != null && hits[i].GetComponent<Bache>() == bachePermitido)
+            {
+                continue;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private IEnumerator MoveToGridPosition(Vector2 startPos, Vector2 targetPos, Transform caja, Vector2 cajaStart, Vector2 cajaTarget, Bache bacheARellenar = null)
     {
         isMoving = true;
-        Vector2 startPos = rb.position;
-        Vector2 targetPos = startPos + direction;
+        Rigidbody2D cajaRb = caja != null ? caja.GetComponent<Rigidbody2D>() : null;
 
-        float t = 0;
+        float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime * moveSpeed;
-            rb.MovePosition(Vector2.Lerp(startPos, targetPos, t));
+            t += Time.fixedDeltaTime * moveSpeed;
+            float paso = Mathf.Clamp01(t);
 
-            // Usamos WaitForFixedUpdate para que la física sea perfecta
+            rb.MovePosition(Vector2.Lerp(startPos, targetPos, paso));
+
+            if (caja != null)
+            {
+                Vector2 posCaja = Vector2.Lerp(cajaStart, cajaTarget, paso);
+                if (cajaRb != null) cajaRb.MovePosition(posCaja);
+                else caja.position = posCaja;
+            }
+
             yield return new WaitForFixedUpdate();
         }
 
         rb.MovePosition(targetPos);
+
+        if (caja != null)
+        {
+            if (cajaRb != null) cajaRb.MovePosition(cajaTarget);
+            else caja.position = cajaTarget;
+
+            if (bacheARellenar != null && !bacheARellenar.estaTapado)
+            {
+                GridBlockMovement bloquePiedra = caja.GetComponent<GridBlockMovement>();
+                if (bloquePiedra != null)
+                {
+                    bloquePiedra.HundirEnBache(bacheARellenar);
+                }
+                else
+                {
+                    SpriteRenderer srPiedra = caja.GetComponent<SpriteRenderer>();
+                    bacheARellenar.RellenarConPiedra(srPiedra != null ? srPiedra.sprite : null);
+                    Destroy(caja.gameObject);
+                }
+            }
+        }
+
         isMoving = false;
     }
 
-    // --- NUEVO: LAS FUNCIONES DE DAÑO QUE FALTABAN ---
+    private Vector2 AjustarACuadricula(Vector2 pos)
+    {
+        return new Vector2(Mathf.Round(pos.x), Mathf.Round(pos.y));
+    }
+
     public void AplicarEmpuje(Vector2 posicionAmenaza)
     {
-        // Detenemos cualquier movimiento hacia una casilla para que el daño tenga prioridad
         StopAllCoroutines();
         isMoving = false;
-
-        // Iniciamos el vuelo hacia atrás
+        DetenerAnimaciones();
         StartCoroutine(RutinaEmpuje(posicionAmenaza));
     }
 
     private IEnumerator RutinaEmpuje(Vector2 posicionAmenaza)
     {
-        estaSiendoEmpujado = true; // Bloquea el Update
-
-        // Calculamos la dirección contraria a la amenaza (el ácido o la rata)
+        estaSiendoEmpujado = true;
         Vector2 direccionEmpuje = (rb.position - posicionAmenaza).normalized;
 
         float tiempoPasado = 0f;
         while (tiempoPasado < tiempoEmpuje)
         {
-            rb.MovePosition(rb.position + direccionEmpuje * fuerzaEmpuje * Time.deltaTime);
-            tiempoPasado += Time.deltaTime;
+            rb.MovePosition(rb.position + direccionEmpuje * fuerzaEmpuje * Time.fixedDeltaTime);
+            tiempoPasado += Time.fixedDeltaTime;
             yield return new WaitForFixedUpdate();
         }
 
-        // AUTO-ALINEACIÓN: Al terminar de volar por los aires, redondeamos la posición de Jack
-        // para asegurarnos de que quede perfectamente encajado en la cuadrícula y no entre dos bloques.
-        Vector2 posFinal = rb.position;
-        posFinal.x = Mathf.Round(posFinal.x);
-        posFinal.y = Mathf.Round(posFinal.y);
-        rb.MovePosition(posFinal);
-
-        estaSiendoEmpujado = false; // Le devolvemos el control al jugador
+        rb.MovePosition(AjustarACuadricula(rb.position));
+        estaSiendoEmpujado = false;
     }
 }

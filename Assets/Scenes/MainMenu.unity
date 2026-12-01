@@ -191,6 +191,47 @@ MonoBehaviour:
   sfxSource: {fileID: 809574171}
   sonidoHover: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
   sonidoClick: {fileID: 8300000, guid: 29bde6326b4c34ad8a12da475f79b50a, type: 3}
+  mundos:
+  - nombreMundo: Plazas y Carreteras
+    colorAcento: {r: 0.14785804, g: 0.17271608, b: 0.5283019, a: 1}
+    clipAnimacion: {fileID: 32900000, guid: b1fed6205beefa840a826048414c2044, type: 3}
+    framesAnimacion: []
+    fpsAnimacionSprites: 1
+    niveles:
+    - nombreNivel: Nivel 1
+      nombreEscena: Acto1
+    - nombreNivel: Nivel 2
+      nombreEscena: Acto2
+    - nombreNivel: Nivel 3
+      nombreEscena: Acto3
+  - nombreMundo: Zona de Obras
+    colorAcento: {r: 0.76729554, g: 0.44972828, b: 0.12788251, a: 1}
+    clipAnimacion: {fileID: 32900000, guid: 2c3cc7e8e852bf04e996465ba51cd9cf, type: 3}
+    framesAnimacion: []
+    fpsAnimacionSprites: 1
+    niveles:
+    - nombreNivel: Nivel 4
+      nombreEscena: Acto4
+    - nombreNivel: Nivel 5
+      nombreEscena: Acto5
+    - nombreNivel: Nivel 6
+      nombreEscena: Acto6
+  - nombreMundo: Alcantarillas
+    colorAcento: {r: 0.10222625, g: 0.9748427, b: 0.0030653374, a: 1}
+    clipAnimacion: {fileID: 32900000, guid: 16a3dedb4c03368448e3df433249b1d1, type: 3}
+    framesAnimacion: []
+    fpsAnimacionSprites: 1
+    niveles:
+    - nombreNivel: Nivel 7
+      nombreEscena: Acto7
+    - nombreNivel: Nivel 8
+      nombreEscena: Acto8
+    - nombreNivel: Nivel 9
+      nombreEscena: Acto9
+  videoPlayerVisor: {fileID: 0}
+  renderTextureVisor: {fileID: 0}
+  escenaPantallaCarga: LoadingScreen
+  duracionTransicionMundo: 0.22
 --- !u!1 &561639749
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,6 +374,74 @@ AudioSource:
   m_CorrespondingSourceObject: {fileID: 3843421295881092777, guid: 700d9eacedc195241987f6f3644b809e, type: 3}
   m_PrefabInstance: {fileID: 1861430217372151366}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1920021080
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1920021082}
+  - component: {fileID: 1920021081}
+  m_Layer: 0
+  m_Name: VideoFondoManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!328 &1920021081
+VideoPlayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920021080}
+  m_Enabled: 1
+  m_VideoClip: {fileID: 32900000, guid: 7ba22344a722611409ae9fd82a49ab86, type: 3}
+  m_TargetCameraAlpha: 1
+  m_TargetCamera3DLayout: 0
+  m_TargetCamera: {fileID: 0}
+  m_TargetTexture: {fileID: 8400000, guid: dfc0d16649d86674a87bfd65b34f6dae, type: 2}
+  m_TimeReference: 0
+  m_TargetMaterialRenderer: {fileID: 0}
+  m_TargetMaterialProperty: <noninit>
+  m_RenderMode: 2
+  m_AspectRatio: 2
+  m_DataSource: 0
+  m_TimeUpdateMode: 2
+  m_PlaybackSpeed: 1
+  m_AudioOutputMode: 0
+  m_TargetAudioSources:
+  - {fileID: 0}
+  m_DirectAudioVolumes:
+  - 1
+  m_Url: 
+  m_EnabledAudioTracks: 01
+  m_DirectAudioMutes: 00
+  m_ControlledAudioTrackCount: 1
+  m_PlayOnAwake: 1
+  m_SkipOnDrop: 1
+  m_Looping: 1
+  m_WaitForFirstFrame: 1
+  m_FrameReadyEventEnabled: 0
+  m_VideoShaders: []
+--- !u!4 &1920021082
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920021080}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.70421, y: 1.19259, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1861430217372151366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -397,3 +506,4 @@ SceneRoots:
   - {fileID: 561639752}
   - {fileID: 314130413}
   - {fileID: 1861430217372151366}
+  - {fileID: 1920021082}

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5227921281414913424}
   - component: {fileID: 3375220846599674774}
   - component: {fileID: 1318160299500361802}
+  - component: {fileID: 2597003875030559622}
   m_Layer: 0
   m_Name: CharcoAcido
   m_TagString: Acido
@@ -81,13 +82,13 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 3297809833188661845, guid: 05080865b51e72f428bbd24585353295, type: 3}
   m_Color: {r: 0.4980392, g: 1, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
+  m_DrawMode: 2
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
@@ -131,12 +132,12 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.0111607, y: 1.0212053}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
-    drawMode: 0
+    drawMode: 2
     adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_AutoTiling: 1
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 --- !u!114 &1318160299500361802
@@ -151,3 +152,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee2a0ef6ee434e24a9f85861d5cf521e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrampaAcido
+--- !u!114 &2597003875030559622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502696628446978918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4967b99aeb9c144f8c8b2dd8d8bb909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AcidoAnimado
+  colorBase: {r: 0.7, g: 0.96, b: 0.55, a: 1}
+  colorBrillante: {r: 0.95, g: 1, b: 0.78, a: 1}
+  velocidadPulso: 2.6
+  activarBurbujas: 1
+  colorBurbuja: {r: 0.55, g: 1, b: 0.28, a: 0.92}
+  burbujasPorSegundoPorUnidad: 2.5
+  tamanoMinBurbuja: 0.08
+  tamanoMaxBurbuja: 0.18
+  framesAcido: []
+  fpsAnimacion: 6

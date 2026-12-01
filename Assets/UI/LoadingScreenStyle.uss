@@ -1,0 +1,59 @@
+#FondoCarga {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 60px;
+}
+
+#ContenedorYua {
+    flex-grow: 1;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+#ImgYua {
+    width: 420px;
+    height: 420px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+#ContenedorInferior {
+    width: 80%;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#TxtConsejo {
+    color: #ffffff;
+    font-size: 24px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-bottom: 24px;
+}
+
+#BarraFondo {
+    width: 100%;
+    height: 16px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    border-width: 2px;
+    border-color: #5bc0be;
+    overflow: hidden;
+}
+
+#BarraRelleno {
+    width: 0%;
+    height: 100%;
+    background-color: #5bc0be;
+}
+
+#TxtPorcentaje {
+    color: #5bc0be;
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-top: 10px;
+}

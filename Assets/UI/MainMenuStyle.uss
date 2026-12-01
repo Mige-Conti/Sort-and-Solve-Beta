@@ -106,3 +106,236 @@ Slider Label {
 #BtnVolverAjustes:hover {
     color: #e74c3c; 
 }
+
+/* =========================================================
+   SELECTOR DE MUNDOS (Estética oscura esmerilada + neón)
+   ========================================================= */
+
+#PanelSelectorMundos {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 36px 56px;
+    background-color: rgba(8, 12, 18, 0.72);
+    display: none;
+}
+
+/* Cabecera superior izquierda */
+#CabeceraSelector {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#TituloSelector {
+    color: #5bc0be;
+    font-size: 34px;
+    -unity-font-style: bold;
+    border-left-width: 5px;
+    border-left-color: #5bc0be;
+    padding-left: 16px;
+    margin: 0;
+}
+
+/* Zona central que centra la tarjeta */
+#ContenedorTarjetaMundo {
+    flex-grow: 1;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Tarjeta central de 2 columnas con transición fade/slide */
+#TarjetaMundo {
+    flex-direction: row;
+    width: 84%;
+    max-width: 1280px;
+    height: 76%;
+    min-height: 420px;
+    max-height: 640px;
+    background-color: rgba(14, 20, 30, 0.88);
+    border-width: 3px;
+    border-color: #5bc0be;
+    border-radius: 16px;
+    overflow: hidden;
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate, border-top-color, border-bottom-color, border-left-color, border-right-color;
+    transition-duration: 0.22s, 0.22s, 0.28s, 0.28s, 0.28s, 0.28s;
+    transition-timing-function: ease-out, ease-out, ease-out, ease-out, ease-out, ease-out;
+}
+
+#TarjetaMundo.tarjeta-salida {
+    opacity: 0;
+    translate: -48px 0;
+}
+
+#TarjetaMundo.tarjeta-entrada-prep {
+    opacity: 0;
+    translate: 48px 0;
+    transition-duration: 0s, 0s, 0s, 0s, 0s, 0s;
+}
+
+/* Columna izquierda (70%) */
+#ColumnaIzquierdaMundo {
+    width: 70%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 26px 32px;
+}
+
+#TxtNombreMundo {
+    color: #5bc0be;
+    font-size: 32px;
+    -unity-font-style: bold;
+    margin-bottom: 18px;
+    padding: 0;
+    transition-property: color;
+    transition-duration: 0.25s;
+}
+
+#MarcoVisorMundo {
+    flex-grow: 1;
+    width: 100%;
+    background-color: rgba(6, 10, 16, 0.86);
+    border-radius: 12px;
+    border-width: 2px;
+    border-color: rgba(91, 192, 190, 0.55);
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+}
+
+#VisorMundoAnimado {
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Columna derecha (30%) */
+#ColumnaDerechaMundo {
+    width: 30%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 26px 24px;
+    background-color: rgba(10, 15, 24, 0.68);
+    border-left-width: 2px;
+    border-left-color: rgba(91, 192, 190, 0.45);
+}
+
+#LblTituloNiveles {
+    color: #5bc0be;
+    font-size: 24px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    margin-bottom: 18px;
+    padding: 0;
+}
+
+#ListaBotonesNivel {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-grow: 1;
+}
+
+#PanelSelectorMundos .btn-nivel-mundo {
+    width: 100%;
+    height: 58px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 14px;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 18px;
+    padding-bottom: 0;
+    padding-left: 18px;
+    background-color: rgba(24, 34, 48, 0.85);
+    border-width: 1px;
+    border-left-width: 4px;
+    border-color: rgba(255, 255, 255, 0.14);
+    border-left-color: #5bc0be;
+    border-radius: 8px;
+    color: white;
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    translate: 0 0;
+    transition-property: background-color, translate, border-top-color, border-right-color, border-bottom-color;
+    transition-duration: 0.18s;
+}
+
+#PanelSelectorMundos .btn-nivel-mundo:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-top-color: rgba(255, 255, 255, 0.45);
+    border-right-color: rgba(255, 255, 255, 0.45);
+    border-bottom-color: rgba(255, 255, 255, 0.45);
+    color: white;
+    padding-left: 18px;
+    translate: 6px 0;
+}
+
+#ContenedorSiguienteMundo {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 10px;
+    flex-shrink: 0;
+}
+
+#BtnSiguienteMundo {
+    width: 72px;
+    height: 54px;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(18, 28, 42, 0.92);
+    border-width: 2px;
+    border-color: #5bc0be;
+    border-radius: 10px;
+    color: #5bc0be;
+    font-size: 30px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    scale: 1 1;
+    translate: 0 0;
+    transition-property: background-color, scale, translate;
+    transition-duration: 0.18s;
+}
+
+#BtnSiguienteMundo:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding-left: 0;
+    scale: 1.07 1.07;
+    translate: 4px 0;
+}
+
+/* Pie inferior izquierdo */
+#PieSelectorMundos {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#BtnVolverMundos {
+    margin-bottom: 0;
+    padding-left: 10px;
+}
+
+#BtnVolverMundos:hover {
+    color: #e74c3c;
+}

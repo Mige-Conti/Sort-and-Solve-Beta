@@ -15,21 +15,30 @@ public class GameManager : MonoBehaviour
     public AudioClip musicaVictoria;
     public AudioClip musicaDerrota;
 
+    [Header("Progresión de Niveles")]
+    public string escenaSiguienteManual = "";
+    public int ultimoActo = 9;
+    public string escenaAlTerminar = "MainMenu";
+    public string escenaPantallaCarga = "LoadingScreen";
+
     private UIDocument uiDocument;
     private VisualElement panelPausa;
     private VisualElement panelVictoria;
     private VisualElement panelDerrota;
+    private VisualElement panelContadorBasura;
 
     // Contenedores internos de Pausa
     private VisualElement botonesPausa;
     private VisualElement panelAjustesPausa;
 
     private Label txtMotivo;
+    private Label txtContadorBasura;
     private Button btnPausa;
 
     private bool juegoPausado = false;
     private bool juegoTerminado = false;
-    private int basuraTotal = 0;
+    private int totalBasura = 0;
+    private int basuraReciclada = 0;
 
     void Start()
     {
@@ -40,12 +49,14 @@ public class GameManager : MonoBehaviour
         panelPausa = root.Q<VisualElement>("PanelPausa");
         panelVictoria = root.Q<VisualElement>("PanelVictoria");
         panelDerrota = root.Q<VisualElement>("PanelDerrota");
+        panelContadorBasura = root.Q<VisualElement>("PanelContadorBasura");
 
         // --- REFERENCIAS INTERNAS DE PAUSA ---
         botonesPausa = root.Q<VisualElement>("BotonesPausa");
         panelAjustesPausa = root.Q<VisualElement>("PanelAjustesPausa");
 
         txtMotivo = root.Q<Label>("txt_Motivo");
+        txtContadorBasura = root.Q<Label>("TxtContadorBasura");
         btnPausa = root.Q<Button>("BtnPausa");
 
         // --- AUDIO: CARGAR Y CONFIGURAR SLIDERS ---
@@ -106,14 +117,39 @@ public class GameManager : MonoBehaviour
         var btnReintentar = root.Q<Button>("BtnReintentar");
         var btnMenuDerrota = root.Q<Button>("BtnMenuDerrota");
 
-        if (btnSiguienteNivel != null) btnSiguienteNivel.clicked += () => { Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().name); };
+        if (btnSiguienteNivel != null) btnSiguienteNivel.clicked += CargarSiguienteNivel;
         if (btnRejugarVictoria != null) btnRejugarVictoria.clicked += () => { Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().name); };
         if (btnMenuVictoria != null) btnMenuVictoria.clicked += () => { Time.timeScale = 1f; SceneManager.LoadScene("MainMenu"); };
         if (btnReintentar != null) btnReintentar.clicked += () => { Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().name); };
         if (btnMenuDerrota != null) btnMenuDerrota.clicked += () => { Time.timeScale = 1f; SceneManager.LoadScene("MainMenu"); };
 
-        // Conteo inicial
-        basuraTotal = GameObject.FindGameObjectsWithTag("Basura").Length;
+        // Conteo automático inicial de cajas reciclables (!esPiedra)
+        ContarBasuraInicial();
+        ActualizarContadorBasuraUI();
+    }
+
+    private void ContarBasuraInicial()
+    {
+        GridBlockMovement[] bloques = FindObjectsByType<GridBlockMovement>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        totalBasura = 0;
+
+        for (int i = 0; i < bloques.Length; i++)
+        {
+            if (bloques[i] != null && !bloques[i].esPiedra)
+            {
+                totalBasura++;
+            }
+        }
+
+        basuraReciclada = 0;
+    }
+
+    private void ActualizarContadorBasuraUI()
+    {
+        if (txtContadorBasura != null)
+        {
+            txtContadorBasura.text = $"BASURA: {basuraReciclada} / {totalBasura}";
+        }
     }
 
     // --- MÉTODOS DE AUDIO ---
@@ -173,10 +209,13 @@ public class GameManager : MonoBehaviour
 
     public void RegistrarBasuraReciclada()
     {
-        basuraTotal--;
-        Debug.Log("¡Basura reciclada! Faltan: " + basuraTotal);
+        if (juegoTerminado) return;
 
-        if (basuraTotal <= 0)
+        basuraReciclada++;
+        ActualizarContadorBasuraUI();
+        Debug.Log($"¡Basura reciclada! Progreso: {basuraReciclada} / {totalBasura}");
+
+        if (basuraReciclada >= totalBasura)
         {
             MostrarVictoria();
         }
@@ -187,6 +226,7 @@ public class GameManager : MonoBehaviour
         juegoTerminado = true;
         Time.timeScale = 0f;
         if (btnPausa != null) btnPausa.style.display = DisplayStyle.None;
+        if (panelContadorBasura != null) panelContadorBasura.style.display = DisplayStyle.None;
         if (panelVictoria != null) panelVictoria.style.display = DisplayStyle.Flex;
 
         CambiarMusica(musicaVictoria);
@@ -197,9 +237,50 @@ public class GameManager : MonoBehaviour
         juegoTerminado = true;
         Time.timeScale = 0f;
         if (btnPausa != null) btnPausa.style.display = DisplayStyle.None;
+        if (panelContadorBasura != null) panelContadorBasura.style.display = DisplayStyle.None;
         if (txtMotivo != null) txtMotivo.text = motivo;
         if (panelDerrota != null) panelDerrota.style.display = DisplayStyle.Flex;
 
         CambiarMusica(musicaDerrota);
+    }
+
+    public void CargarSiguienteNivel()
+    {
+        Time.timeScale = 1f;
+
+        string destino;
+        if (!string.IsNullOrWhiteSpace(escenaSiguienteManual))
+        {
+            destino = escenaSiguienteManual.Trim();
+        }
+        else
+        {
+            string escenaActual = SceneManager.GetActiveScene().name;
+            if (escenaActual.StartsWith("Acto") && int.TryParse(escenaActual.Substring(4), out int numeroActo))
+            {
+                destino = (numeroActo < ultimoActo) ? $"Acto{numeroActo + 1}" : escenaAlTerminar;
+            }
+            else
+            {
+                destino = escenaAlTerminar;
+            }
+        }
+
+        if (!Application.CanStreamedLevelBeLoaded(destino))
+        {
+            Debug.LogWarning($"[GameManager] La escena destino '{destino}' no está registrada en Build Profiles / Build Settings. Agrégala para habilitar la progresión automática.");
+            return;
+        }
+
+        SceneLoaderData.escenaDestino = destino;
+
+        string pantallaCarga = string.IsNullOrWhiteSpace(escenaPantallaCarga) ? "LoadingScreen" : escenaPantallaCarga.Trim();
+        if (!Application.CanStreamedLevelBeLoaded(pantallaCarga))
+        {
+            Debug.LogWarning($"[GameManager] La escena de carga '{pantallaCarga}' no está registrada en Build Profiles / Build Settings. Agrégala para usar la pantalla de carga.");
+            return;
+        }
+
+        SceneManager.LoadScene(pantallaCarga);
     }
 }

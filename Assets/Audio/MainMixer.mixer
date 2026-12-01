@@ -19,6 +19,25 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!243 &-5726612179594904403
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Voces
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: cf1952ea5bd6ce443a31f5f199750653
+  m_Children: []
+  m_Volume: 28e3ea84b42115e4ebf721d77026c680
+  m_Pitch: 77b8a3fd34f2c4a4588f8c4b4fed075c
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -13564490987432168}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!244 &-3141975177272675049
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -29,6 +48,20 @@ AudioMixerEffectController:
   m_EffectID: b668b5daa2a66514bb3c6aec908b0503
   m_EffectName: Attenuation
   m_MixLevel: ffbe59442c8370e48b776c5c8b1244b3
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &-13564490987432168
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: add8e2a516ee3db47900a5896ed81245
+  m_EffectName: Attenuation
+  m_MixLevel: cfce9c26b47ae0448b8d826b91db9f63
   m_Parameters: []
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
@@ -53,11 +86,14 @@ AudioMixerController:
     name: VolEfectos
   - guid: 8168123b959851140b182cf862d023f6
     name: VolMusica
+  - guid: 28e3ea84b42115e4ebf721d77026c680
+    name: MyExposedParam
   m_AudioMixerGroupViews:
   - guids:
     - 1c1a2268c482a2248a8b81063aa60eb2
     - a3da04c39b385fd4e97bd95306b82407
     - 0ee861fb83872e8438b61d362baadd45
+    - cf1952ea5bd6ce443a31f5f199750653
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -73,6 +109,7 @@ AudioMixerGroupController:
   m_Children:
   - {fileID: 6296773026855903891}
   - {fileID: -8661502249195118243}
+  - {fileID: -5726612179594904403}
   m_Volume: 6b7cfdb98973491488afc2d7c608fa11
   m_Pitch: 4a76580038f66464196177ad5c7182b8
   m_Send: 00000000000000000000000000000000

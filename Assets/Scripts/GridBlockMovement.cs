@@ -11,16 +11,43 @@ public class GridBlockMovement : MonoBehaviour
     public float gridSize = 1f;
     public float moveDuration = 0.2f;
 
+    [Header("Animación de Reciclaje")]
+    public float duracionReciclaje = 0.2f;
+    public float duracionHundimientoPiedra = 0.15f;
+
     private bool isMoving = false;
+    private bool yaReciclada = false;
+    private bool yaHundida = false;
     private Vector2 startPosition;
 
-    void Start()
+    private Rigidbody2D rb;
+    private Collider2D col2D;
+    private SpriteRenderer spriteRenderer;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        col2D = GetComponent<Collider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    private void Start()
     {
         startPosition = transform.position;
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
+        if (!esPiedra && !yaReciclada && !string.IsNullOrEmpty(tachoCorrecto) && other.CompareTag(tachoCorrecto))
+        {
+            IniciarReciclaje(other.transform.position);
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (yaReciclada || yaHundida) return;
+
         if (collision.gameObject.CompareTag("Player") && !isMoving)
         {
             Vector2 pushDirection = transform.position - collision.transform.position;
@@ -36,7 +63,7 @@ public class GridBlockMovement : MonoBehaviour
         }
     }
 
-    void CheckTargetAndMove(Vector2 targetPos)
+    private void CheckTargetAndMove(Vector2 targetPos)
     {
         Collider2D hit = Physics2D.OverlapCircle(targetPos, 0.1f);
 
@@ -49,14 +76,9 @@ public class GridBlockMovement : MonoBehaviour
 
             if (hit.tag.Contains("Tacho"))
             {
-                if (hit.CompareTag(tachoCorrecto) && !esPiedra)
+                if (!esPiedra && !yaReciclada && !string.IsNullOrEmpty(tachoCorrecto) && hit.CompareTag(tachoCorrecto))
                 {
-                    Debug.Log("¡Correcto! Basura reciclada.");
-
-                    // NUEVO: Avisamos al GameManager que reciclamos una pieza
-                    FindAnyObjectByType<GameManager>().RegistrarBasuraReciclada();
-
-                    Destroy(gameObject);
+                    IniciarReciclaje(hit.transform.position);
                     return;
                 }
                 else
@@ -86,8 +108,78 @@ public class GridBlockMovement : MonoBehaviour
         StartCoroutine(MoveToPosition(targetPos));
     }
 
+    private void IniciarReciclaje(Vector3 posicionTacho)
+    {
+        if (yaReciclada) return;
+
+        yaReciclada = true;
+        isMoving = true;
+
+        Debug.Log("¡Correcto! Basura reciclada.");
+
+        if (col2D != null)
+        {
+            col2D.enabled = false;
+        }
+
+        transform.position = posicionTacho;
+        if (rb != null)
+        {
+            rb.position = posicionTacho;
+        }
+
+        StartCoroutine(RutinaReciclaje(posicionTacho));
+    }
+
+    private IEnumerator RutinaReciclaje(Vector3 posicionTacho)
+    {
+        Vector3 escalaInicial = transform.localScale;
+        Color colorInicial = spriteRenderer != null ? spriteRenderer.color : Color.white;
+        float duracion = Mathf.Max(0.01f, duracionReciclaje);
+        float tiempoTranscurrido = 0f;
+
+        while (tiempoTranscurrido < duracion)
+        {
+            tiempoTranscurrido += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempoTranscurrido / duracion);
+
+            transform.position = posicionTacho;
+            if (rb != null)
+            {
+                rb.position = posicionTacho;
+            }
+
+            transform.localScale = Vector3.Lerp(escalaInicial, Vector3.zero, t);
+
+            if (spriteRenderer != null)
+            {
+                Color c = colorInicial;
+                c.a = Mathf.Lerp(colorInicial.a, 0f, t);
+                spriteRenderer.color = c;
+            }
+
+            yield return null;
+        }
+
+        transform.localScale = Vector3.zero;
+        if (spriteRenderer != null)
+        {
+            Color c = colorInicial;
+            c.a = 0f;
+            spriteRenderer.color = c;
+        }
+
+        GameManager gm = FindFirstObjectByType<GameManager>();
+        if (gm != null)
+        {
+            gm.RegistrarBasuraReciclada();
+        }
+
+        Destroy(gameObject);
+    }
+
     // Corrutina especial para disolver la caja o penalizarla
-    IEnumerator MoveIntoAcido(Vector2 target)
+    private IEnumerator MoveIntoAcido(Vector2 target)
     {
         isMoving = true;
         Vector2 start = transform.position;
@@ -110,7 +202,7 @@ public class GridBlockMovement : MonoBehaviour
     }
 
     // Corrutina normal
-    IEnumerator MoveToPosition(Vector2 target)
+    private IEnumerator MoveToPosition(Vector2 target)
     {
         isMoving = true;
         Vector2 start = transform.position;
@@ -128,7 +220,7 @@ public class GridBlockMovement : MonoBehaviour
     }
 
     // Corrutina especial que resuelve la caída después de deslizarse
-    IEnumerator MoveIntoBache(Vector2 target, GameObject bache)
+    private IEnumerator MoveIntoBache(Vector2 target, GameObject bache)
     {
         isMoving = true;
         Vector2 start = transform.position;
@@ -148,14 +240,72 @@ public class GridBlockMovement : MonoBehaviour
         // Una vez posicionados exactamente sobre el bache, ejecutamos la lógica
         if (esPiedra)
         {
-            Debug.Log("¡Bache rellenado! Ahora es suelo transitable.");
-            Destroy(bache);
-            Destroy(gameObject);
+            if (bache != null && bache.TryGetComponent(out Bache componenteBache))
+            {
+                HundirEnBache(componenteBache);
+            }
+            else
+            {
+                Debug.Log("¡Bache rellenado! Ahora es suelo transitable.");
+                if (bache != null) Destroy(bache);
+                Destroy(gameObject);
+            }
         }
         else
         {
             Debug.Log("¡La basura cayó en el bache! Penalización.");
             transform.position = startPosition;
         }
+    }
+
+    public void HundirEnBache(Bache bache)
+    {
+        if (!esPiedra || yaHundida || bache == null || bache.estaTapado) return;
+
+        yaHundida = true;
+        isMoving = true;
+
+        if (col2D != null)
+        {
+            col2D.enabled = false;
+        }
+
+        Sprite spritePiedra = spriteRenderer != null ? spriteRenderer.sprite : null;
+        bache.RellenarConPiedra(spritePiedra);
+
+        StartCoroutine(RutinaHundimientoPiedra(bache.transform.position));
+    }
+
+    private IEnumerator RutinaHundimientoPiedra(Vector3 posicionBache)
+    {
+        Vector3 escalaInicial = transform.localScale;
+        Color colorInicial = spriteRenderer != null ? spriteRenderer.color : Color.white;
+        float duracion = Mathf.Max(0.01f, duracionHundimientoPiedra);
+        float tiempo = 0f;
+
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracion);
+
+            transform.position = Vector3.Lerp(posicionBache, posicionBache + new Vector3(0f, -0.08f, 0f), t);
+            if (rb != null)
+            {
+                rb.position = transform.position;
+            }
+
+            transform.localScale = Vector3.Lerp(escalaInicial, escalaInicial * 0.55f, t);
+
+            if (spriteRenderer != null)
+            {
+                Color c = colorInicial;
+                c.a = Mathf.Lerp(colorInicial.a, 0f, t);
+                spriteRenderer.color = c;
+            }
+
+            yield return null;
+        }
+
+        Destroy(gameObject);
     }
 }

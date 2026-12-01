@@ -1,0 +1,611 @@
+fileFormatVersion: 2
+guid: b78eaa6f2e9d1c945a99a9b4d2b395cb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2084111997608746135
+    second: warrenRat_death_sheet_0
+  - first:
+      213: 4537204365578547676
+    second: warrenRat_death_sheet_1
+  - first:
+      213: -4267526670716635195
+    second: warrenRat_death_sheet_2
+  - first:
+      213: 8095474457482628686
+    second: warrenRat_death_sheet_3
+  - first:
+      213: -7882127287215236815
+    second: warrenRat_death_sheet_4
+  - first:
+      213: -8396249371294560452
+    second: warrenRat_death_sheet_5
+  - first:
+      213: -549185425444062632
+    second: warrenRat_death_sheet_6
+  - first:
+      213: -7869580889739808393
+    second: warrenRat_death_sheet_7
+  - first:
+      213: -4329913893951686939
+    second: warrenRat_death_sheet_8
+  - first:
+      213: 8627013513442474871
+    second: warrenRat_death_sheet_9
+  - first:
+      213: -2859054361841571474
+    second: warrenRat_death_sheet_10
+  - first:
+      213: 5528682984535579332
+    second: warrenRat_death_sheet_11
+  - first:
+      213: -42244656672043921
+    second: warrenRat_death_sheet_12
+  - first:
+      213: -8911534802129544575
+    second: warrenRat_death_sheet_13
+  - first:
+      213: 1219838673362662075
+    second: warrenRat_death_sheet_14
+  - first:
+      213: 1552679281326786331
+    second: warrenRat_death_sheet_15
+  - first:
+      213: -7526838618722806831
+    second: warrenRat_death_sheet_16
+  - first:
+      213: -4705953133448115922
+    second: warrenRat_death_sheet_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 325
+        width: 66
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c5999d1d04cec10800000000000000
+      internalID: 2084111997608746135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 324
+        width: 64
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd139a3d45367fe30800000000000000
+      internalID: 4537204365578547676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 324
+        width: 72
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7fd627a13b6c4c0800000000000000
+      internalID: -4267526670716635195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 325
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e008e9027e85070800000000000000
+      internalID: 8095474457482628686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 325
+        width: 73
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1395f1b5efe0d9290800000000000000
+      internalID: -7882127287215236815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 324
+        width: 70
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f046a9ea78a7b80800000000000000
+      internalID: -8396249371294560452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 164
+        width: 74
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ab598e3c6e068f0800000000000000
+      internalID: -549185425444062632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 164
+        width: 78
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7713bd720e1a9c290800000000000000
+      internalID: -7869580889739808393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 170
+        width: 80
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e63bfa114e09e3c0800000000000000
+      internalID: -4329913893951686939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 167
+        width: 72
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77bbb35251f49b770800000000000000
+      internalID: 8627013513442474871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 165
+        width: 73
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69e6e0b4399258d0800000000000000
+      internalID: -2859054361841571474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 165
+        width: 73
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca5df8d1e3d9bc40800000000000000
+      internalID: 5528682984535579332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 4
+        width: 73
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c876565bae96ff0800000000000000
+      internalID: -42244656672043921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 5
+        width: 77
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a9983105ed35480800000000000000
+      internalID: -8911534802129544575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 8
+        width: 75
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2b0197fccbde010800000000000000
+      internalID: 1219838673362662075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 4
+        width: 72
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17879574993c8510800000000000000
+      internalID: 1552679281326786331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 4
+        width: 72
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3d559b72c4b8790800000000000000
+      internalID: -7526838618722806831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_death_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 4
+        width: 72
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e29403fee8811beb0800000000000000
+      internalID: -4705953133448115922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      warrenRat_death_sheet_0: 2084111997608746135
+      warrenRat_death_sheet_1: 4537204365578547676
+      warrenRat_death_sheet_10: -2859054361841571474
+      warrenRat_death_sheet_11: 5528682984535579332
+      warrenRat_death_sheet_12: -42244656672043921
+      warrenRat_death_sheet_13: -8911534802129544575
+      warrenRat_death_sheet_14: 1219838673362662075
+      warrenRat_death_sheet_15: 1552679281326786331
+      warrenRat_death_sheet_16: -7526838618722806831
+      warrenRat_death_sheet_17: -4705953133448115922
+      warrenRat_death_sheet_2: -4267526670716635195
+      warrenRat_death_sheet_3: 8095474457482628686
+      warrenRat_death_sheet_4: -7882127287215236815
+      warrenRat_death_sheet_5: -8396249371294560452
+      warrenRat_death_sheet_6: -549185425444062632
+      warrenRat_death_sheet_7: -7869580889739808393
+      warrenRat_death_sheet_8: -4329913893951686939
+      warrenRat_death_sheet_9: 8627013513442474871
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

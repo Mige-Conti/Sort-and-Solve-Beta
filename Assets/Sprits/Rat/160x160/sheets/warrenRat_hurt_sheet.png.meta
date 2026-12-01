@@ -1,0 +1,611 @@
+fileFormatVersion: 2
+guid: 82545658fb650bd439cc945757b719eb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8605401760456904994
+    second: warrenRat_hurt_sheet_0
+  - first:
+      213: 1115043379694739128
+    second: warrenRat_hurt_sheet_1
+  - first:
+      213: 7978421918004398893
+    second: warrenRat_hurt_sheet_2
+  - first:
+      213: -7081452675200021942
+    second: warrenRat_hurt_sheet_3
+  - first:
+      213: 8275753105853922557
+    second: warrenRat_hurt_sheet_4
+  - first:
+      213: 5591586670570225758
+    second: warrenRat_hurt_sheet_5
+  - first:
+      213: 3482408546227453462
+    second: warrenRat_hurt_sheet_6
+  - first:
+      213: -6341630317684279693
+    second: warrenRat_hurt_sheet_7
+  - first:
+      213: 8395031319003434983
+    second: warrenRat_hurt_sheet_8
+  - first:
+      213: -179812572352968998
+    second: warrenRat_hurt_sheet_9
+  - first:
+      213: -1103103040546668769
+    second: warrenRat_hurt_sheet_10
+  - first:
+      213: 2647201479147465457
+    second: warrenRat_hurt_sheet_11
+  - first:
+      213: 1406875607618948488
+    second: warrenRat_hurt_sheet_12
+  - first:
+      213: 4324617097537433452
+    second: warrenRat_hurt_sheet_13
+  - first:
+      213: -4486795548352002431
+    second: warrenRat_hurt_sheet_14
+  - first:
+      213: -3105545335317858842
+    second: warrenRat_hurt_sheet_15
+  - first:
+      213: -1738576683139555420
+    second: warrenRat_hurt_sheet_16
+  - first:
+      213: -940927875835754658
+    second: warrenRat_hurt_sheet_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 324
+        width: 70
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2211e89ce478c6770800000000000000
+      internalID: 8605401760456904994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 324
+        width: 70
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be1bdbcb0e697f00800000000000000
+      internalID: 1115043379694739128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 324
+        width: 68
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bc7d2867c09be60800000000000000
+      internalID: 7978421918004398893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 324
+        width: 69
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a86f0af40a9bd90800000000000000
+      internalID: -7081452675200021942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 324
+        width: 70
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc324b5a9169d270800000000000000
+      internalID: 8275753105853922557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 324
+        width: 70
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50c52e837e499d40800000000000000
+      internalID: 5591586670570225758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 165
+        width: 70
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61efba84f10045030800000000000000
+      internalID: 3482408546227453462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 165
+        width: 69
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 376b49153d00ef7a0800000000000000
+      internalID: -6341630317684279693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 165
+        width: 72
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef8a7f7184218470800000000000000
+      internalID: 8395031319003434983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 164
+        width: 71
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad680ca0b6d218df0800000000000000
+      internalID: -179812572352968998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 164
+        width: 71
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1fff8d01adf0b0f0800000000000000
+      internalID: -1103103040546668769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 164
+        width: 73
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa297548bfbcb420800000000000000
+      internalID: 2647201479147465457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 4
+        width: 73
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d0a4349e9368310800000000000000
+      internalID: 1406875607618948488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 4
+        width: 70
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6fac406650240c30800000000000000
+      internalID: 4324617097537433452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 4
+        width: 69
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 186cca88833bbb1c0800000000000000
+      internalID: -4486795548352002431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 4
+        width: 69
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5f18ea8f2e6e4d0800000000000000
+      internalID: -3105545335317858842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 4
+        width: 71
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4af90b2d7b55fd7e0800000000000000
+      internalID: -1738576683139555420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: warrenRat_hurt_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 4
+        width: 72
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e570c89051721f2f0800000000000000
+      internalID: -940927875835754658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      warrenRat_hurt_sheet_0: 8605401760456904994
+      warrenRat_hurt_sheet_1: 1115043379694739128
+      warrenRat_hurt_sheet_10: -1103103040546668769
+      warrenRat_hurt_sheet_11: 2647201479147465457
+      warrenRat_hurt_sheet_12: 1406875607618948488
+      warrenRat_hurt_sheet_13: 4324617097537433452
+      warrenRat_hurt_sheet_14: -4486795548352002431
+      warrenRat_hurt_sheet_15: -3105545335317858842
+      warrenRat_hurt_sheet_16: -1738576683139555420
+      warrenRat_hurt_sheet_17: -940927875835754658
+      warrenRat_hurt_sheet_2: 7978421918004398893
+      warrenRat_hurt_sheet_3: -7081452675200021942
+      warrenRat_hurt_sheet_4: 8275753105853922557
+      warrenRat_hurt_sheet_5: 5591586670570225758
+      warrenRat_hurt_sheet_6: 3482408546227453462
+      warrenRat_hurt_sheet_7: -6341630317684279693
+      warrenRat_hurt_sheet_8: 8395031319003434983
+      warrenRat_hurt_sheet_9: -179812572352968998
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

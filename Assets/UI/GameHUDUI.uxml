@@ -1,5 +1,8 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/GameHUDStyle.uss?fileID=7433441132597879392&amp;guid=9708a8d02f4d39341be12e4796a76918&amp;type=3#GameHUDStyle"/>
+    <ui:VisualElement name="PanelContadorBasura" picking-mode="Ignore">
+        <ui:Label text="BASURA: 0 / 0" name="TxtContadorBasura" picking-mode="Ignore"/>
+    </ui:VisualElement>
     <ui:Button text="||" name="BtnPausa" style="align-self: flex-end; width: 35px; height: 35px;"/>
     <ui:VisualElement name="PanelPausa" style="flex-grow: 1; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.471); align-self: auto; align-items: flex-start; -unity-text-align: upper-left; justify-content: center; position: absolute;">
         <ui:VisualElement name="ContenedorPausaLateral" style="flex-grow: 1;">

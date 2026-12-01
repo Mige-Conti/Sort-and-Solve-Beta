@@ -1,0 +1,15 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/LoadingScreenStyle.uss?fileID=7433441132597879392&amp;guid=6a2e19841c8acc746af8421b367c7ec7&amp;type=3#LoadingScreenStyle"/>
+    <ui:VisualElement name="FondoCarga" style="flex-grow: 1;">
+        <ui:VisualElement name="ContenedorYua" style="flex-grow: 1;">
+            <ui:VisualElement name="ImgYua" style="flex-grow: 1;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="ContenedorInferior" style="flex-grow: 1;">
+            <ui:Label text="Cargando consejo..." name="TxtConsejo" style="color: rgb(255, 255, 255);"/>
+            <ui:VisualElement name="BarraFondo" style="flex-grow: 1;">
+                <ui:VisualElement name="BarraRelleno" style="flex-grow: 1;"/>
+            </ui:VisualElement>
+            <ui:Label text="Texto temporal: &quot;0%&quot;" name="TxtPorcentaje"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
