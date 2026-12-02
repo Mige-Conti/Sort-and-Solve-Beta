@@ -11,6 +11,9 @@ public class Bache : MonoBehaviour
     public Sprite spriteTapado;
     public Color colorTapado = new Color(0.55f, 0.55f, 0.55f, 1f);
 
+    [Header("Sonidos SFX")]
+    public AudioClip sfxPiedraRellenando;
+
     private SpriteRenderer spriteRenderer;
     private Collider2D col2D;
 
@@ -25,6 +28,7 @@ public class Bache : MonoBehaviour
         if (estaTapado) return;
 
         estaTapado = true;
+        SFXManager.Reproducir(sfxPiedraRellenando);
 
         if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
         if (col2D == null) col2D = GetComponent<Collider2D>();

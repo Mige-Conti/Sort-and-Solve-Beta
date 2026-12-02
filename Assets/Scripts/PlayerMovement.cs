@@ -20,6 +20,14 @@ public class PlayerMovement : MonoBehaviour
     public float tiempoEmpuje = 0.2f;
     private bool estaSiendoEmpujado = false;
 
+    [Header("Sonidos SFX")]
+    public AudioClip sfxChoquePared;
+    public AudioClip sfxMoverCaja;
+    public AudioClip sfxMoverPiedra;
+
+    private const float CooldownChoquePared = 0.25f;
+    private float ultimoTiempoChoque = -1f;
+
     private Rigidbody2D rb;
     private Animator animator;
     private bool isMoving = false;
@@ -57,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
             // 1. Si hay un muro o un bache abierto en la casilla destino, no avanzamos
             if (Physics2D.OverlapCircle(targetPos, radioChequeo, capaObstaculos) != null || ObtenerBacheAbierto(targetPos) != null)
             {
+                ReproducirChoquePared();
                 DetenerAnimaciones();
                 rb.MovePosition(posicionBase);
                 return;
@@ -79,6 +88,7 @@ public class PlayerMovement : MonoBehaviour
                     if (bloque == null || !bloque.esPiedra)
                     {
                         // La basura normal no puede pasar sobre baches abiertos
+                        ReproducirChoquePared();
                         DetenerAnimaciones();
                         rb.MovePosition(posicionBase);
                         return;
@@ -89,6 +99,7 @@ public class PlayerMovement : MonoBehaviour
 
                 if (EstaBloqueadoParaCaja(destinoCaja, bacheARellenar))
                 {
+                    ReproducirChoquePared();
                     DetenerAnimaciones();
                     rb.MovePosition(posicionBase);
                     return;
@@ -145,10 +156,26 @@ public class PlayerMovement : MonoBehaviour
         return false;
     }
 
+    private void ReproducirChoquePared()
+    {
+        if (sfxChoquePared == null) return;
+        if (Time.time - ultimoTiempoChoque < CooldownChoquePared) return;
+
+        ultimoTiempoChoque = Time.time;
+        SFXManager.Reproducir(sfxChoquePared);
+    }
+
     private IEnumerator MoveToGridPosition(Vector2 startPos, Vector2 targetPos, Transform caja, Vector2 cajaStart, Vector2 cajaTarget, Bache bacheARellenar = null)
     {
         isMoving = true;
         Rigidbody2D cajaRb = caja != null ? caja.GetComponent<Rigidbody2D>() : null;
+
+        if (caja != null)
+        {
+            GridBlockMovement bloqueEmpujado = caja.GetComponent<GridBlockMovement>();
+            bool esPiedra = bloqueEmpujado != null && bloqueEmpujado.esPiedra;
+            SFXManager.Reproducir(esPiedra ? sfxMoverPiedra : sfxMoverCaja);
+        }
 
         float t = 0f;
         while (t < 1f)

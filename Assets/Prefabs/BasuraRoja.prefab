@@ -184,3 +184,5 @@ MonoBehaviour:
   gridSize: 1
   moveDuration: 0.2
   duracionReciclaje: 0.2
+  duracionHundimientoPiedra: 0.15
+  sfxBasuraCorrecta: {fileID: 8300000, guid: 0dc69715c8d1dfa459b5c1d87ae50ae4, type: 3}

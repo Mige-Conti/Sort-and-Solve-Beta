@@ -16,6 +16,10 @@ public class PuertaSeguridad : MonoBehaviour
     public float duracionScalePunch = 0.12f;
     public float intensidadScalePunch = 0.12f;
 
+    [Header("Sonidos SFX")]
+    public AudioClip sfxPuertaAbierta;
+    public AudioClip sfxPuertaCerrada;
+
     private SpriteRenderer spriteRenderer;
     private Collider2D col2D;
     private Vector3 escalaOriginal;
@@ -36,6 +40,7 @@ public class PuertaSeguridad : MonoBehaviour
         if (estaAbierta == abierta) return;
 
         estaAbierta = abierta;
+        SFXManager.Reproducir(abierta ? sfxPuertaAbierta : sfxPuertaCerrada);
         AplicarEstadoVisual(abierta, true);
     }
 

@@ -154,3 +154,4 @@ MonoBehaviour:
   estaTapado: 0
   spriteTapado: {fileID: 8075665404001802468, guid: 2628e183a023e9b4cbf859b27f73085a, type: 3}
   colorTapado: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  sfxPiedraRellenando: {fileID: 8300000, guid: 1b7b63d58ee97904b96a9ddf59a39734, type: 3}

@@ -307,7 +307,6 @@ GameObject:
   m_Component:
   - component: {fileID: 519420032}
   - component: {fileID: 519420031}
-  - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
   m_Layer: 0
@@ -317,14 +316,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &519420029
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 519420028}
-  m_Enabled: 1
 --- !u!114 &519420030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -945,6 +936,10 @@ MonoBehaviour:
   clipClick: {fileID: 8300000, guid: 29bde6326b4c34ad8a12da475f79b50a, type: 3}
   musicaVictoria: {fileID: 8300000, guid: 975bc1b0e9d981a4bb3268b6d2e1d307, type: 3}
   musicaDerrota: {fileID: 8300000, guid: 0bdbf435e029ad24eb09c916d37fbc14, type: 3}
+  escenaSiguienteManual: 
+  ultimoActo: 9
+  escenaAlTerminar: MainMenu
+  escenaPantallaCarga: LoadingScreen
 --- !u!82 &1126623261 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 3843421295881092777, guid: 700d9eacedc195241987f6f3644b809e, type: 3}

@@ -12,6 +12,9 @@ public class PatrullaRata : MonoBehaviour
     [Header("Combate y Animación")]
     public float pausaAlAtacar = 0.55f;
 
+    [Header("Sonidos SFX")]
+    public AudioClip sfxAtaqueRata;
+
     private static readonly int MoveXHash = Animator.StringToHash("MoveX");
     private static readonly int MoveYHash = Animator.StringToHash("MoveY");
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
@@ -124,6 +127,8 @@ public class PatrullaRata : MonoBehaviour
     private IEnumerator RutinaAtaque()
     {
         estaAtacando = true;
+
+        SFXManager.Reproducir(sfxAtaqueRata);
 
         if (animator != null)
         {

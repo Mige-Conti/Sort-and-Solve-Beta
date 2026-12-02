@@ -12,6 +12,9 @@ public class BalizaPista : MonoBehaviour
     [Header("Pista de Kate para este nivel")]
     public LineaDialogo[] pistaKate;
 
+    [Header("Sonidos SFX")]
+    public AudioClip sfxBalizaKate;
+
     private bool jugadorEnContacto = false;
     private DialogoManager dialogoManager;
 
@@ -38,6 +41,7 @@ public class BalizaPista : MonoBehaviour
         if (!jugadorEnContacto || Time.timeScale == 0f) return;
         if (dialogoManager == null || dialogoManager.EstaMostrandoDialogo) return;
 
+        SFXManager.Reproducir(sfxBalizaKate);
         dialogoManager.MostrarPista(pistaKate);
     }
 

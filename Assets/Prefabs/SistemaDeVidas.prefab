@@ -102,3 +102,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   vidasMaximas: 3
   tiempoInvulnerabilidad: 1
+  sfxDanoJack: {fileID: 8300000, guid: 9221f7934aa0b2d4c83a7365461f9970, type: 3}

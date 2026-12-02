@@ -18,7 +18,11 @@ public class InterruptorPresion : MonoBehaviour
     public float duracionRebote = 0.12f;
     public float intensidadRebote = 0.12f;
 
+    [Header("Sonidos SFX")]
+    public AudioClip sfxInterruptor;
+
     private int objetosEncima = 0;
+    private bool estabaPresionado = false;
     private SpriteRenderer spriteRenderer;
     private Vector3 escalaOriginal;
     private Coroutine corutinaRebote;
@@ -64,6 +68,13 @@ public class InterruptorPresion : MonoBehaviour
     private void ActualizarEstado(bool acabaDePresionarse)
     {
         bool presionado = objetosEncima > 0;
+        bool cambioEstado = presionado != estabaPresionado;
+        estabaPresionado = presionado;
+
+        if (cambioEstado)
+        {
+            SFXManager.Reproducir(sfxInterruptor);
+        }
 
         // Actualizar visual del interruptor
         if (spriteRenderer != null)

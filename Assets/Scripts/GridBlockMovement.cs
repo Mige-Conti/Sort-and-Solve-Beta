@@ -15,6 +15,9 @@ public class GridBlockMovement : MonoBehaviour
     public float duracionReciclaje = 0.2f;
     public float duracionHundimientoPiedra = 0.15f;
 
+    [Header("Sonidos SFX")]
+    public AudioClip sfxBasuraCorrecta;
+
     private bool isMoving = false;
     private bool yaReciclada = false;
     private bool yaHundida = false;
@@ -115,6 +118,7 @@ public class GridBlockMovement : MonoBehaviour
         yaReciclada = true;
         isMoving = true;
 
+        SFXManager.Reproducir(sfxBasuraCorrecta);
         Debug.Log("¡Correcto! Basura reciclada.");
 
         if (col2D != null)

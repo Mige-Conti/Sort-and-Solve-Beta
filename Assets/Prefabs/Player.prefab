@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2099164414694546594}
   - component: {fileID: 8603842427192023965}
   - component: {fileID: 2941158973810390644}
+  - component: {fileID: 5854184077277943667}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -240,6 +241,9 @@ MonoBehaviour:
   radioChequeo: 0.2
   fuerzaEmpuje: 6
   tiempoEmpuje: 0.2
+  sfxChoquePared: {fileID: 8300000, guid: b99da9a57308d4ba1bee1cf1d9038376, type: 3}
+  sfxMoverCaja: {fileID: 8300000, guid: 03f37af5ad0e34846ac67cfe808d6ac1, type: 3}
+  sfxMoverPiedra: {fileID: 8300000, guid: e949ab6105dbc714ca543f059f1b1525, type: 3}
 --- !u!95 &2941158973810390644
 Animator:
   serializedVersion: 7
@@ -262,3 +266,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!81 &5854184077277943667
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 12811745290581490}
+  m_Enabled: 1

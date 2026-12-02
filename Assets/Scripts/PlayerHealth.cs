@@ -11,6 +11,9 @@ public class PlayerHealth : MonoBehaviour
     public float tiempoInvulnerabilidad = 1f;
     private bool esInvulnerable = false;
 
+    [Header("Sonidos SFX")]
+    public AudioClip sfxDanoJack;
+
     private VisualElement corazon1;
     private VisualElement corazon2;
     private VisualElement corazon3;
@@ -48,6 +51,7 @@ public class PlayerHealth : MonoBehaviour
         // Si ya perdió todas las vidas o es invulnerable, ignorar el golpe
         if (vidasActuales <= 0 || esInvulnerable) return;
 
+        SFXManager.Reproducir(sfxDanoJack);
         vidasActuales--;
         ActualizarUI();
 

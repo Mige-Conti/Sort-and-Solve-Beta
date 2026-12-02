@@ -157,3 +157,5 @@ MonoBehaviour:
   ordenAbierta: -5
   duracionScalePunch: 0.12
   intensidadScalePunch: 0.12
+  sfxPuertaAbierta: {fileID: 8300000, guid: 31aa80937dfa1be45916102103fac7b4, type: 3}
+  sfxPuertaCerrada: {fileID: 8300000, guid: 5c04da25867f1e74c87438abed954f2e, type: 3}

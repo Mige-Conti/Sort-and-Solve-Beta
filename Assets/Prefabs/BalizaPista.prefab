@@ -358,3 +358,4 @@ MonoBehaviour:
     m_Priority: 0
   indicadorVisual: {fileID: 5347300136875760176}
   pistaKate: []
+  sfxBalizaKate: {fileID: 8300000, guid: 55c1da83b88dec64bbadfe7c7f95115f, type: 3}

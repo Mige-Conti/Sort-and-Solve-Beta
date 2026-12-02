@@ -157,3 +157,4 @@ MonoBehaviour:
   puertaAsociada: {fileID: 0}
   duracionRebote: 0.12
   intensidadRebote: 0.12
+  sfxInterruptor: {fileID: 8300000, guid: 6b99954765d8f934b8485b5c2a56b155, type: 3}
