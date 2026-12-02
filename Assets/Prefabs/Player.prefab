@@ -242,7 +242,7 @@ MonoBehaviour:
   fuerzaEmpuje: 6
   tiempoEmpuje: 0.2
   sfxChoquePared: {fileID: 8300000, guid: b99da9a57308d4ba1bee1cf1d9038376, type: 3}
-  sfxMoverCaja: {fileID: 8300000, guid: 03f37af5ad0e34846ac67cfe808d6ac1, type: 3}
+  sfxMoverCaja: {fileID: 8300000, guid: 4560c5b49bba4e44a821b9373f13d9a1, type: 3}
   sfxMoverPiedra: {fileID: 8300000, guid: e949ab6105dbc714ca543f059f1b1525, type: 3}
 --- !u!95 &2941158973810390644
 Animator:

@@ -1,13 +1,31 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]
 public class PatrullaRata : MonoBehaviour
 {
+    private const int MaxNodosBFS = 250;
+
+    private static readonly Vector2Int[] DireccionesCardinales =
+    {
+        Vector2Int.up,
+        Vector2Int.down,
+        Vector2Int.left,
+        Vector2Int.right
+    };
+
     [Header("Ruta de Patrullaje")]
     [Tooltip("Arrastra aquí los objetos vacíos que servirán como puntos de ruta")]
     public Transform[] puntosDeRuta;
     public float velocidad = 2f;
+
+    [Header("Navegación y Obstáculos (BFS)")]
+    public LayerMask capaObstaculos;
+    public LayerMask capaBasura;
+    public float radioChequeo = 0.25f;
+    public bool evitarAcido = true;
+    public float intervaloRecalculo = 0.4f;
 
     [Header("Combate y Animación")]
     public float pausaAlAtacar = 0.55f;
@@ -25,9 +43,17 @@ public class PatrullaRata : MonoBehaviour
     private bool estaAtacando = false;
     private Vector2 ultimaDireccionCardinal = Vector2.down;
 
+    private List<Vector2Int> rutaActual;
+    private int indicePasoRuta = 0;
+    private bool tienePasoActivo = false;
+    private Vector2Int celdaPasoActual;
+    private Vector2Int celdaAnteriorLibre;
+    private float temporizadorRecalculo = 0f;
+
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        celdaAnteriorLibre = PosicionACelda(transform.position);
         ActualizarDireccionAnimator(ultimaDireccionCardinal);
         if (animator != null)
         {
@@ -35,35 +61,61 @@ public class PatrullaRata : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        temporizadorRecalculo = intervaloRecalculo;
+    }
+
     private void OnDisable()
     {
         estaAtacando = false;
+        tienePasoActivo = false;
+        rutaActual = null;
     }
 
     private void Update()
     {
         if (estaAtacando)
         {
-            if (animator != null) animator.SetFloat(SpeedHash, 0f);
+            EstablecerVelocidadAnimator(0f);
             return;
         }
 
-        // Si no hay puntos asignados, la rata no se mueve
-        if (puntosDeRuta == null || puntosDeRuta.Length == 0 || puntosDeRuta[puntoActual] == null)
+        // Si no hay puntos asignados, la rata queda en Idle
+        if (puntosDeRuta == null || puntosDeRuta.Length == 0)
         {
-            if (animator != null) animator.SetFloat(SpeedHash, 0f);
+            EstablecerVelocidadAnimator(0f);
             return;
+        }
+
+        temporizadorRecalculo += Time.deltaTime;
+
+        // Si la siguiente casilla se bloqueó repentinamente (ej. el jugador empujó una caja), replanificar al instante
+        if (tienePasoActivo && EsCeldaBloqueada(celdaPasoActual))
+        {
+            tienePasoActivo = false;
+            rutaActual = null;
+            IntentarPrepararSiguientePaso(true);
+        }
+
+        // Si no tenemos paso activo, intentar calcular ruta (de inmediato si es nuevo paso o al cumplirse intervaloRecalculo)
+        if (!tienePasoActivo)
+        {
+            if (temporizadorRecalculo >= intervaloRecalculo)
+            {
+                IntentarPrepararSiguientePaso(true);
+            }
+
+            if (!tienePasoActivo)
+            {
+                EstablecerVelocidadAnimator(0f);
+                return;
+            }
         }
 
         Vector2 posicionActual = transform.position;
-        Vector2 destino = puntosDeRuta[puntoActual].position;
-        Vector2 direccion = destino - posicionActual;
-
-        if (direccion.sqrMagnitude < 0.0001f && puntosDeRuta.Length == 1)
-        {
-            if (animator != null) animator.SetFloat(SpeedHash, 0f);
-            return;
-        }
+        Vector2 destinoPaso = CeldaAPosicion(celdaPasoActual);
+        Vector2 direccion = destinoPaso - posicionActual;
 
         if (direccion.sqrMagnitude >= 0.0001f)
         {
@@ -71,24 +123,219 @@ public class PatrullaRata : MonoBehaviour
             ActualizarDireccionAnimator(ultimaDireccionCardinal);
         }
 
-        if (animator != null)
+        EstablecerVelocidadAnimator(1f);
+
+        transform.position = Vector2.MoveTowards(posicionActual, destinoPaso, velocidad * Time.deltaTime);
+
+        // Al llegar al centro de la casilla actual de la ruta
+        if (Vector2.Distance(transform.position, destinoPaso) < 0.02f)
         {
-            animator.SetFloat(SpeedHash, 1f);
+            transform.position = destinoPaso;
+            celdaAnteriorLibre = celdaPasoActual;
+            indicePasoRuta++;
+            tienePasoActivo = false;
+
+            bool debeRecalcular = temporizadorRecalculo >= intervaloRecalculo;
+            IntentarPrepararSiguientePaso(debeRecalcular);
+        }
+    }
+
+    private void IntentarPrepararSiguientePaso(bool forzarRecalculo)
+    {
+        if (puntosDeRuta == null || puntosDeRuta.Length == 0)
+        {
+            tienePasoActivo = false;
+            return;
         }
 
-        // Movemos a la rata hacia el punto actual usando matemáticas de vectores
-        transform.position = Vector2.MoveTowards(posicionActual, destino, velocidad * Time.deltaTime);
+        Vector2Int celdaOrigen = ObtenerCeldaOrigenValida();
 
-        // Si la distancia al punto de destino es casi cero, cambiamos al siguiente punto
-        if (Vector2.Distance(transform.position, destino) < 0.1f)
+        // Si aún tenemos pasos válidos en la ruta actual y no toca recalcular, avanzar al siguiente paso
+        if (!forzarRecalculo && rutaActual != null && indicePasoRuta < rutaActual.Count)
         {
-            puntoActual++;
-
-            // Si llegamos al final del arreglo de puntos, volvemos al inicio (bucle)
-            if (puntoActual >= puntosDeRuta.Length)
+            Vector2Int siguiente = rutaActual[indicePasoRuta];
+            if (!EsCeldaBloqueada(siguiente))
             {
-                puntoActual = 0;
+                celdaPasoActual = siguiente;
+                tienePasoActivo = true;
+                return;
             }
+        }
+
+        // Recalcular BFS probando desde puntoActual y, si un waypoint es inalcanzable, probar los siguientes
+        temporizadorRecalculo = 0f;
+        int indiceBase = puntoActual;
+        int intentos = puntosDeRuta.Length;
+
+        for (int intento = 0; intento < intentos; intento++)
+        {
+            int indiceCandidato = (indiceBase + intento) % puntosDeRuta.Length;
+            Transform waypoint = puntosDeRuta[indiceCandidato];
+            if (waypoint == null) continue;
+
+            Vector2Int celdaDestino = PosicionACelda(waypoint.position);
+
+            // Si ya estamos en este waypoint, continuar buscando el siguiente punto de la patrulla
+            if (celdaOrigen == celdaDestino)
+            {
+                if (puntosDeRuta.Length == 1)
+                {
+                    puntoActual = indiceCandidato;
+                    rutaActual = null;
+                    tienePasoActivo = false;
+                    return;
+                }
+
+                continue;
+            }
+
+            List<Vector2Int> nuevaRuta = CalcularRutaBFS(celdaOrigen, celdaDestino);
+            if (nuevaRuta != null && nuevaRuta.Count > 0)
+            {
+                puntoActual = indiceCandidato;
+                rutaActual = nuevaRuta;
+                indicePasoRuta = 0;
+                celdaPasoActual = rutaActual[0];
+                tienePasoActivo = true;
+                return;
+            }
+        }
+
+        // Ningún waypoint alcanzable en este momento: quedarse en Idle sin atravesar muros
+        rutaActual = null;
+        indicePasoRuta = 0;
+        tienePasoActivo = false;
+    }
+
+    private Vector2Int ObtenerCeldaOrigenValida()
+    {
+        Vector2Int celdaActual = PosicionACelda(transform.position);
+        if (!EsCeldaBloqueada(celdaActual))
+        {
+            celdaAnteriorLibre = celdaActual;
+            return celdaActual;
+        }
+
+        return celdaAnteriorLibre;
+    }
+
+    /// <summary>
+    /// Calcula la ruta más corta en cuadrícula (1x1) usando BFS en 4 direcciones cardinales.
+    /// Devuelve la lista de celdas desde el primer paso hasta destino, vacía si origen == destino, o null si no hay camino.
+    /// </summary>
+    private List<Vector2Int> CalcularRutaBFS(Vector2Int origen, Vector2Int destino)
+    {
+        if (origen == destino)
+        {
+            return new List<Vector2Int>();
+        }
+
+        if (EsCeldaBloqueada(destino))
+        {
+            return null;
+        }
+
+        Queue<Vector2Int> frontera = new Queue<Vector2Int>();
+        Dictionary<Vector2Int, Vector2Int> padre = new Dictionary<Vector2Int, Vector2Int>();
+
+        frontera.Enqueue(origen);
+        padre[origen] = origen;
+
+        int nodosVisitados = 0;
+        bool encontrado = false;
+
+        while (frontera.Count > 0 && nodosVisitados < MaxNodosBFS)
+        {
+            Vector2Int actual = frontera.Dequeue();
+            nodosVisitados++;
+
+            if (actual == destino)
+            {
+                encontrado = true;
+                break;
+            }
+
+            for (int i = 0; i < DireccionesCardinales.Length; i++)
+            {
+                Vector2Int vecino = actual + DireccionesCardinales[i];
+                if (padre.ContainsKey(vecino)) continue;
+                if (EsCeldaBloqueada(vecino)) continue;
+
+                padre[vecino] = actual;
+                frontera.Enqueue(vecino);
+            }
+        }
+
+        if (!encontrado)
+        {
+            return null;
+        }
+
+        List<Vector2Int> ruta = new List<Vector2Int>();
+        Vector2Int cursor = destino;
+        while (cursor != origen)
+        {
+            ruta.Add(cursor);
+            cursor = padre[cursor];
+        }
+
+        ruta.Reverse();
+        return ruta;
+    }
+
+    private bool EsCeldaBloqueada(Vector2Int celda)
+    {
+        Vector2 centro = CeldaAPosicion(celda);
+        int mascaraBloqueo = capaObstaculos.value | capaBasura.value;
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(centro, radioChequeo);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Collider2D hit = hits[i];
+            if (hit == null) continue;
+            if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
+
+            // 1. Muros, puertas cerradas, obstáculos o cajas/piedras
+            if ((mascaraBloqueo & (1 << hit.gameObject.layer)) != 0)
+            {
+                if (hit.TryGetComponent(out Bache bacheEnCapa) && bacheEnCapa.estaTapado)
+                {
+                    continue;
+                }
+                return true;
+            }
+
+            // 2. Bache abierto
+            if (hit.TryGetComponent(out Bache bache) && !bache.estaTapado)
+            {
+                return true;
+            }
+
+            // 3. Ácido (opcional)
+            if (evitarAcido && hit.GetComponent<TrampaAcido>() != null)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static Vector2Int PosicionACelda(Vector2 posicion)
+    {
+        return new Vector2Int(Mathf.RoundToInt(posicion.x), Mathf.RoundToInt(posicion.y));
+    }
+
+    private static Vector2 CeldaAPosicion(Vector2Int celda)
+    {
+        return new Vector2(celda.x, celda.y);
+    }
+
+    private void EstablecerVelocidadAnimator(float valor)
+    {
+        if (animator != null)
+        {
+            animator.SetFloat(SpeedHash, valor);
         }
     }
 

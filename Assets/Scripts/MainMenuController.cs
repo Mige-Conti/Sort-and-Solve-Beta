@@ -20,6 +20,9 @@ public class MainMenuController : MonoBehaviour
     public string escenaPantallaCarga = "LoadingScreen";
     public float duracionTransicionMundo = 0.22f;
 
+    [Header("Visibilidad de Menú")]
+    public bool mostrarBotonPruebas = false;
+
     private VisualElement contenedorPrincipal;
     private VisualElement menuBotones;
     private VisualElement panelNiveles;
@@ -143,10 +146,19 @@ public class MainMenuController : MonoBehaviour
 
         if (btnSalir != null) btnSalir.clicked += () => Application.Quit();
 
-        if (btnPruebas != null) btnPruebas.clicked += () => {
-            menuBotones.style.display = DisplayStyle.None;
-            panelNiveles.style.display = DisplayStyle.Flex;
-        };
+        if (btnPruebas != null)
+        {
+            btnPruebas.style.display = mostrarBotonPruebas ? DisplayStyle.Flex : DisplayStyle.None;
+            btnPruebas.clicked += () => {
+                menuBotones.style.display = DisplayStyle.None;
+                panelNiveles.style.display = DisplayStyle.Flex;
+            };
+        }
+
+        if (!mostrarBotonPruebas && panelNiveles != null)
+        {
+            panelNiveles.style.display = DisplayStyle.None;
+        }
         if (btnVolver != null) btnVolver.clicked += () => {
             panelNiveles.style.display = DisplayStyle.None;
             menuBotones.style.display = DisplayStyle.Flex;

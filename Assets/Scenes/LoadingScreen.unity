@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de7ac2eeaeb9eae46845cc591af5dbf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoadingScreenController
-  tiempoMinimoCarga: 2.5
+  tiempoMinimoCarga: 2
   escenaRespaldo: MainMenu
   consejos:
   - imagenYua: {fileID: -432813540745937778, guid: e053eb6ce377cea47a53ebb1dc1a6073, type: 3}
