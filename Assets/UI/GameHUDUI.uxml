@@ -3,6 +3,9 @@
     <ui:VisualElement name="PanelContadorBasura" picking-mode="Ignore">
         <ui:Label text="BASURA: 0 / 0" name="TxtContadorBasura" picking-mode="Ignore"/>
     </ui:VisualElement>
+    <ui:VisualElement name="PanelTemporizador" picking-mode="Ignore">
+        <ui:Label text="00:45" name="TxtTemporizador" picking-mode="Ignore"/>
+    </ui:VisualElement>
     <ui:Button text="||" name="BtnPausa" style="align-self: flex-end; width: 35px; height: 35px;"/>
     <ui:VisualElement name="PanelPausa" style="flex-grow: 1; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.471); align-self: auto; align-items: flex-start; -unity-text-align: upper-left; justify-content: center; position: absolute;">
         <ui:VisualElement name="ContenedorPausaLateral" style="flex-grow: 1;">

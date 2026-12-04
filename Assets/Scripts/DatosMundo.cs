@@ -16,6 +16,7 @@ public class DatosMundo
 
     [Header("Animación del Visor (VideoClip o Sprites)")]
     public VideoClip clipAnimacion;
+    public string nombreVideoStreamingAssets;
     public Sprite[] framesAnimacion;
     [Min(1f)]
     public float fpsAnimacionSprites = 8f;

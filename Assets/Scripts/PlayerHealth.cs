@@ -21,6 +21,9 @@ public class PlayerHealth : MonoBehaviour
     private Animator playerAnimator;
     private GameManager gameManager;
     private PlayerMovement playerMovement; // Referencia al script de movimiento
+    private Coroutine corutinaInvulnerabilidad;
+
+    public bool EstaVivo => vidasActuales > 0;
 
     void Start()
     {
@@ -45,11 +48,12 @@ public class PlayerHealth : MonoBehaviour
         gameManager = FindFirstObjectByType<GameManager>();
     }
 
-    // AHORA RECIBE LA POSICIÓN DEL ENEMIGO PARA SABER HACIA DÓNDE EMPUJAR
-    public void RecibirDano(Vector2 posicionAmenaza)
+    // AHORA RECIBE LA POSICIÓN DEL ENEMIGO PARA SABER HACIA DÓNDE EMPUJAR (con knockback e invulnerabilidad opcionales)
+    public void RecibirDano(Vector2 posicionAmenaza, bool aplicarEmpuje = true, bool ignorarInvulnerabilidad = false)
     {
-        // Si ya perdió todas las vidas o es invulnerable, ignorar el golpe
-        if (vidasActuales <= 0 || esInvulnerable) return;
+        // Si ya perdió todas las vidas, o es invulnerable sin bypass, ignorar el golpe
+        if (vidasActuales <= 0) return;
+        if (!ignorarInvulnerabilidad && esInvulnerable) return;
 
         SFXManager.Reproducir(sfxDanoJack);
         vidasActuales--;
@@ -59,9 +63,14 @@ public class PlayerHealth : MonoBehaviour
         {
             if (playerAnimator != null) playerAnimator.SetTrigger("Damaged");
 
-            // Iniciar empuje y periodo de invulnerabilidad
-            if (playerMovement != null) playerMovement.AplicarEmpuje(posicionAmenaza);
-            StartCoroutine(RutinaInvulnerabilidad());
+            // Aplicar empuje solo cuando aplicarEmpuje es true
+            if (aplicarEmpuje && playerMovement != null) playerMovement.AplicarEmpuje(posicionAmenaza);
+
+            if (corutinaInvulnerabilidad != null)
+            {
+                StopCoroutine(corutinaInvulnerabilidad);
+            }
+            corutinaInvulnerabilidad = StartCoroutine(RutinaInvulnerabilidad());
         }
         else
         {

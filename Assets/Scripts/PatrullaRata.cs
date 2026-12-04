@@ -27,6 +27,11 @@ public class PatrullaRata : MonoBehaviour
     public bool evitarAcido = true;
     public float intervaloRecalculo = 0.4f;
 
+    [Header("Modo Persecución (Reto 3)")]
+    public bool perseguirJugador = false;
+    public bool igualarVelocidadJugador = true;
+    public float multiplicadorVelocidadPersecucion = 0.95f;
+
     [Header("Combate y Animación")]
     public float pausaAlAtacar = 0.55f;
 
@@ -40,6 +45,7 @@ public class PatrullaRata : MonoBehaviour
 
     private int puntoActual = 0;
     private Animator animator;
+    private Transform objetivoJugador;
     private bool estaAtacando = false;
     private Vector2 ultimaDireccionCardinal = Vector2.down;
 
@@ -61,6 +67,30 @@ public class PatrullaRata : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        PlayerMovement playerMovement = FindFirstObjectByType<PlayerMovement>();
+        if (playerMovement != null)
+        {
+            objetivoJugador = playerMovement.transform;
+        }
+        else
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null) objetivoJugador = playerObj.transform;
+        }
+
+        if (perseguirJugador)
+        {
+            intervaloRecalculo = 0.2f;
+            if (igualarVelocidadJugador && playerMovement != null)
+            {
+                velocidad = playerMovement.moveSpeed * multiplicadorVelocidadPersecucion;
+            }
+            temporizadorRecalculo = intervaloRecalculo;
+        }
+    }
+
     private void OnEnable()
     {
         temporizadorRecalculo = intervaloRecalculo;
@@ -75,14 +105,20 @@ public class PatrullaRata : MonoBehaviour
 
     private void Update()
     {
+        if (DialogoManager.DialogoActivo)
+        {
+            EstablecerVelocidadAnimator(0f);
+            return;
+        }
+
         if (estaAtacando)
         {
             EstablecerVelocidadAnimator(0f);
             return;
         }
 
-        // Si no hay puntos asignados, la rata queda en Idle
-        if (puntosDeRuta == null || puntosDeRuta.Length == 0)
+        // Si está en modo patrulla y no hay puntos asignados, la rata queda en Idle
+        if (!perseguirJugador && (puntosDeRuta == null || puntosDeRuta.Length == 0))
         {
             EstablecerVelocidadAnimator(0f);
             return;
@@ -142,12 +178,6 @@ public class PatrullaRata : MonoBehaviour
 
     private void IntentarPrepararSiguientePaso(bool forzarRecalculo)
     {
-        if (puntosDeRuta == null || puntosDeRuta.Length == 0)
-        {
-            tienePasoActivo = false;
-            return;
-        }
-
         Vector2Int celdaOrigen = ObtenerCeldaOrigenValida();
 
         // Si aún tenemos pasos válidos en la ruta actual y no toca recalcular, avanzar al siguiente paso
@@ -160,6 +190,43 @@ public class PatrullaRata : MonoBehaviour
                 tienePasoActivo = true;
                 return;
             }
+        }
+
+        // Modo Persecución (Reto 3): usar CalcularRutaBFS hacia la celda actual del jugador
+        if (perseguirJugador)
+        {
+            temporizadorRecalculo = 0f;
+
+            if (objetivoJugador == null)
+            {
+                GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+                if (playerObj != null) objetivoJugador = playerObj.transform;
+            }
+
+            if (objetivoJugador != null)
+            {
+                Vector2Int celdaJugador = PosicionACelda(objetivoJugador.position);
+                List<Vector2Int> rutaPersecucion = CalcularRutaBFS(celdaOrigen, celdaJugador);
+                if (rutaPersecucion != null && rutaPersecucion.Count > 0)
+                {
+                    rutaActual = rutaPersecucion;
+                    indicePasoRuta = 0;
+                    celdaPasoActual = rutaActual[0];
+                    tienePasoActivo = true;
+                    return;
+                }
+            }
+
+            rutaActual = null;
+            indicePasoRuta = 0;
+            tienePasoActivo = false;
+            return;
+        }
+
+        if (puntosDeRuta == null || puntosDeRuta.Length == 0)
+        {
+            tienePasoActivo = false;
+            return;
         }
 
         // Recalcular BFS probando desde puntoActual y, si un waypoint es inalcanzable, probar los siguientes
@@ -342,6 +409,8 @@ public class PatrullaRata : MonoBehaviour
     // Detectamos el choque sólido con el jugador
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (DialogoManager.DialogoActivo) return;
+
         if (collision.gameObject.CompareTag("Player"))
         {
             // Orientamos la rata hacia el jugador antes de atacar

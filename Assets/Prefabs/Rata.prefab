@@ -196,6 +196,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PatrullaRata
   puntosDeRuta: []
   velocidad: 2
+  capaObstaculos:
+    serializedVersion: 2
+    m_Bits: 64
+  capaBasura:
+    serializedVersion: 2
+    m_Bits: 8
+  radioChequeo: 0.25
+  evitarAcido: 1
+  intervaloRecalculo: 0.4
   pausaAlAtacar: 0.55
   sfxAtaqueRata: {fileID: 8300000, guid: 8690e7eea9aa82a42853782059d80c04, type: 3}
 --- !u!82 &-6135262868278701564

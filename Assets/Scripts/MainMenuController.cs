@@ -21,7 +21,7 @@ public class MainMenuController : MonoBehaviour
     public float duracionTransicionMundo = 0.22f;
 
     [Header("Visibilidad de Menú")]
-    public bool mostrarBotonPruebas = false;
+    public bool mostrarBotonPruebas = true;
 
     private VisualElement contenedorPrincipal;
     private VisualElement menuBotones;
@@ -148,6 +148,7 @@ public class MainMenuController : MonoBehaviour
 
         if (btnPruebas != null)
         {
+            btnPruebas.text = "Extras";
             btnPruebas.style.display = mostrarBotonPruebas ? DisplayStyle.Flex : DisplayStyle.None;
             btnPruebas.clicked += () => {
                 menuBotones.style.display = DisplayStyle.None;
@@ -173,9 +174,30 @@ public class MainMenuController : MonoBehaviour
             menuBotones.style.display = DisplayStyle.Flex;
         };
 
-        if (btnMovimiento != null) btnMovimiento.clicked += () => SceneManager.LoadScene("Prueba_Movimiento");
-        if (btnBaches != null) btnBaches.clicked += () => SceneManager.LoadScene("Prueba_Baches");
-        if (btnAcido != null) btnAcido.clicked += () => SceneManager.LoadScene("Prueba_Acido");
+        if (btnMovimiento != null)
+        {
+            btnMovimiento.text = "Reto 1: Contrarreloj";
+            btnMovimiento.clicked += () => CargarEscenaConPantallaCarga("Reto1");
+        }
+        if (btnBaches != null)
+        {
+            btnBaches.text = "Reto 2: Laberinto de Puertas";
+            btnBaches.clicked += () => CargarEscenaConPantallaCarga("Reto2");
+        }
+        if (btnAcido != null)
+        {
+            btnAcido.text = "Reto 3: Persecución";
+            btnAcido.clicked += () => CargarEscenaConPantallaCarga("Reto3");
+        }
+    }
+
+    private void CargarEscenaConPantallaCarga(string nombreEscena)
+    {
+        if (string.IsNullOrWhiteSpace(nombreEscena)) return;
+
+        SceneLoaderData.escenaDestino = nombreEscena;
+        string escenaCarga = string.IsNullOrWhiteSpace(escenaPantallaCarga) ? "LoadingScreen" : escenaPantallaCarga;
+        SceneManager.LoadScene(escenaCarga);
     }
 
     private void OnDisable()
@@ -186,6 +208,11 @@ public class MainMenuController : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (videoPlayerVisor != null)
+        {
+            videoPlayerVisor.prepareCompleted -= AlPrepararVideoVisor;
+        }
+
         if (renderTextureRuntime != null)
         {
             renderTextureRuntime.Release();
@@ -352,6 +379,28 @@ public class MainMenuController : MonoBehaviour
 
         if (visorMundoAnimado == null || mundo == null) return;
 
+        // Prioridad 1: Video desde StreamingAssets (compatible con WebGL / Unity Play)
+        if (!string.IsNullOrWhiteSpace(mundo.nombreVideoStreamingAssets))
+        {
+            RenderTexture rtActivo = ObtenerRenderTextureVisor();
+            LimpiarRenderTexture(rtActivo);
+
+            VideoPlayer vp = ObtenerVideoPlayerVisor();
+            vp.targetTexture = rtActivo;
+            vp.source = VideoSource.Url;
+            vp.clip = null;
+            vp.url = Application.streamingAssetsPath.TrimEnd('/') + "/" + mundo.nombreVideoStreamingAssets.Trim().TrimStart('/');
+            vp.isLooping = true;
+            vp.audioOutputMode = VideoAudioOutputMode.None;
+            vp.prepareCompleted -= AlPrepararVideoVisor;
+            vp.prepareCompleted += AlPrepararVideoVisor;
+            vp.Prepare();
+
+            visorMundoAnimado.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(rtActivo));
+            return;
+        }
+
+        // Prioridad 2: VideoClip directo
         if (mundo.clipAnimacion != null)
         {
             RenderTexture rtActivo = ObtenerRenderTextureVisor();
@@ -359,6 +408,8 @@ public class MainMenuController : MonoBehaviour
 
             VideoPlayer vp = ObtenerVideoPlayerVisor();
             vp.targetTexture = rtActivo;
+            vp.source = VideoSource.VideoClip;
+            vp.url = string.Empty;
             vp.clip = mundo.clipAnimacion;
             vp.Play();
 
@@ -384,6 +435,14 @@ public class MainMenuController : MonoBehaviour
         }
 
         visorMundoAnimado.style.backgroundImage = StyleKeyword.None;
+    }
+
+    private void AlPrepararVideoVisor(VideoPlayer vp)
+    {
+        if (vp != null)
+        {
+            vp.Play();
+        }
     }
 
     private IEnumerator AnimarSpritesVisor(Sprite[] frames, float fps)
@@ -412,9 +471,13 @@ public class MainMenuController : MonoBehaviour
             corutinaAnimacionSprites = null;
         }
 
-        if (videoPlayerVisor != null && videoPlayerVisor.isPlaying)
+        if (videoPlayerVisor != null)
         {
-            videoPlayerVisor.Stop();
+            videoPlayerVisor.prepareCompleted -= AlPrepararVideoVisor;
+            if (videoPlayerVisor.isPlaying || videoPlayerVisor.isPrepared)
+            {
+                videoPlayerVisor.Stop();
+            }
         }
     }
 

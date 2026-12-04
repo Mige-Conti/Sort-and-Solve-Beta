@@ -5,15 +5,15 @@
         <ui:VisualElement name="Logo" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprits/Logo2.1.png?fileID=21300000&amp;guid=986b9e415fb59794685ba835b5048148&amp;type=3#Logo2.1&quot;); position: relative; align-items: flex-start;"/>
         <ui:VisualElement name="MenuBotones" style="flex-grow: 1; width: 350px; background-size: 100% 100%; align-self: auto; justify-content: center; align-items: flex-start;">
             <ui:Button text="Jugar" name="BtnJugar" style="width: 200px;"/>
-            <ui:Button text="Pruebas" name="BtnPruebas" style="width: 200px;"/>
+            <ui:Button text="Extras" name="BtnPruebas" style="width: 200px;"/>
             <ui:Button text="Ajustes" name="BtnAjustes" selectable="true" focusable="true" style="width: 200px;"/>
             <ui:Button text="Salir" name="BtnSalir" style="width: 200px; align-self: auto; align-items: stretch;"/>
         </ui:VisualElement>
         <ui:VisualElement name="PanelNiveles" style="flex-grow: 1; align-self: auto; align-items: flex-start; justify-content: center; width: 350px;">
-            <ui:Label text="Niveles de Prueba"/>
-            <ui:Button text="1. Movimiento" name="BtnMovimiento" style="background-color: rgba(22, 160, 133, 0);"/>
-            <ui:Button text="2. Baches y Puertas" name="BtnBaches"/>
-            <ui:Button text="3. Ácido y Ratas" name="BtnAcido"/>
+            <ui:Label text="Extras"/>
+            <ui:Button text="Reto 1: Contrarreloj" name="BtnMovimiento" style="background-color: rgba(22, 160, 133, 0); font-size: 22px;"/>
+            <ui:Button text="Reto 2: Laberinto de Puertas" name="BtnBaches" style="font-size: 22px;"/>
+            <ui:Button text="Reto 3: Persecución" name="BtnAcido" style="font-size: 22px;"/>
             <ui:Button text="Volver" name="BtnVolver"/>
         </ui:VisualElement>
         <ui:VisualElement name="PanelAjustes" style="flex-grow: 1;">

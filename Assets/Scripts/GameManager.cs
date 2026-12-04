@@ -18,14 +18,22 @@ public class GameManager : MonoBehaviour
     [Header("Progresión de Niveles")]
     public string escenaSiguienteManual = "";
     public int ultimoActo = 9;
-    public string escenaAlTerminar = "MainMenu";
+    public string escenaAlTerminar = "CinematicaFinal";
     public string escenaPantallaCarga = "LoadingScreen";
+
+    [Header("Game Over Secreto (Baches)")]
+    public int limiteCaidasBache = 3;
+    public string mensajeGameOverSecreto = "Kate: ¿Tres cajas al mismo bache? Misión abortada por negligencia operativa.";
+
+    [Header("Configuración de Extras")]
+    public bool esNivelExtra = false;
 
     private UIDocument uiDocument;
     private VisualElement panelPausa;
     private VisualElement panelVictoria;
     private VisualElement panelDerrota;
     private VisualElement panelContadorBasura;
+    private VisualElement panelTemporizador;
 
     // Contenedores internos de Pausa
     private VisualElement botonesPausa;
@@ -34,11 +42,15 @@ public class GameManager : MonoBehaviour
     private Label txtMotivo;
     private Label txtContadorBasura;
     private Button btnPausa;
+    private Button btnSiguienteNivel;
 
     private bool juegoPausado = false;
     private bool juegoTerminado = false;
     private int totalBasura = 0;
     private int basuraReciclada = 0;
+    private int caidasBasuraEnBache = 0;
+
+    public bool JuegoTerminado => juegoTerminado;
 
     void Start()
     {
@@ -50,6 +62,7 @@ public class GameManager : MonoBehaviour
         panelVictoria = root.Q<VisualElement>("PanelVictoria");
         panelDerrota = root.Q<VisualElement>("PanelDerrota");
         panelContadorBasura = root.Q<VisualElement>("PanelContadorBasura");
+        panelTemporizador = root.Q<VisualElement>("PanelTemporizador");
 
         // --- REFERENCIAS INTERNAS DE PAUSA ---
         botonesPausa = root.Q<VisualElement>("BotonesPausa");
@@ -111,7 +124,7 @@ public class GameManager : MonoBehaviour
         };
 
         // --- BOTONES VICTORIA/DERROTA ---
-        var btnSiguienteNivel = root.Q<Button>("BtnSiguienteNivel");
+        btnSiguienteNivel = root.Q<Button>("BtnSiguienteNivel");
         var btnRejugarVictoria = root.Q<Button>("BtnRejugarVictoria");
         var btnMenuVictoria = root.Q<Button>("BtnMenuVictoria");
         var btnReintentar = root.Q<Button>("BtnReintentar");
@@ -221,12 +234,33 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public bool RegistrarCaidaBasuraEnBache()
+    {
+        if (juegoTerminado) return true;
+
+        caidasBasuraEnBache++;
+        Debug.Log($"[GameManager] Caja caída en bache ({caidasBasuraEnBache} / {limiteCaidasBache}).");
+
+        if (caidasBasuraEnBache >= limiteCaidasBache)
+        {
+            MostrarDerrota(mensajeGameOverSecreto);
+            return true;
+        }
+
+        return false;
+    }
+
     public void MostrarVictoria()
     {
         juegoTerminado = true;
         Time.timeScale = 0f;
         if (btnPausa != null) btnPausa.style.display = DisplayStyle.None;
         if (panelContadorBasura != null) panelContadorBasura.style.display = DisplayStyle.None;
+        if (panelTemporizador != null) panelTemporizador.style.display = DisplayStyle.None;
+        if (btnSiguienteNivel != null)
+        {
+            btnSiguienteNivel.style.display = esNivelExtra ? DisplayStyle.None : DisplayStyle.Flex;
+        }
         if (panelVictoria != null) panelVictoria.style.display = DisplayStyle.Flex;
 
         CambiarMusica(musicaVictoria);
@@ -238,6 +272,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
         if (btnPausa != null) btnPausa.style.display = DisplayStyle.None;
         if (panelContadorBasura != null) panelContadorBasura.style.display = DisplayStyle.None;
+        if (panelTemporizador != null) panelTemporizador.style.display = DisplayStyle.None;
         if (txtMotivo != null) txtMotivo.text = motivo;
         if (panelDerrota != null) panelDerrota.style.display = DisplayStyle.Flex;
 

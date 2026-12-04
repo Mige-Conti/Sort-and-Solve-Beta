@@ -195,6 +195,7 @@ MonoBehaviour:
   - nombreMundo: Plazas y Carreteras
     colorAcento: {r: 0.14785804, g: 0.17271608, b: 0.5283019, a: 1}
     clipAnimacion: {fileID: 32900000, guid: b1fed6205beefa840a826048414c2044, type: 3}
+    nombreVideoStreamingAssets: VidMundo1.mp4
     framesAnimacion: []
     fpsAnimacionSprites: 1
     niveles:
@@ -207,6 +208,7 @@ MonoBehaviour:
   - nombreMundo: Zona de Obras
     colorAcento: {r: 0.76729554, g: 0.44972828, b: 0.12788251, a: 1}
     clipAnimacion: {fileID: 32900000, guid: 2c3cc7e8e852bf04e996465ba51cd9cf, type: 3}
+    nombreVideoStreamingAssets: VidMundo2.mp4
     framesAnimacion: []
     fpsAnimacionSprites: 1
     niveles:
@@ -219,6 +221,7 @@ MonoBehaviour:
   - nombreMundo: Alcantarillas
     colorAcento: {r: 0.10222625, g: 0.9748427, b: 0.0030653374, a: 1}
     clipAnimacion: {fileID: 32900000, guid: 16a3dedb4c03368448e3df433249b1d1, type: 3}
+    nombreVideoStreamingAssets: VidMundo3.mp4
     framesAnimacion: []
     fpsAnimacionSprites: 1
     niveles:
@@ -232,6 +235,7 @@ MonoBehaviour:
   renderTextureVisor: {fileID: 0}
   escenaPantallaCarga: LoadingScreen
   duracionTransicionMundo: 0.22
+  mostrarBotonPruebas: 1
 --- !u!1 &561639749
 GameObject:
   m_ObjectHideFlags: 0
@@ -384,6 +388,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1920021082}
   - component: {fileID: 1920021081}
+  - component: {fileID: 1920021083}
   m_Layer: 0
   m_Name: VideoFondoManager
   m_TagString: Untagged
@@ -399,7 +404,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1920021080}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 7ba22344a722611409ae9fd82a49ab86, type: 3}
+  m_VideoClip: {fileID: 0}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -409,7 +414,7 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 2
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
   m_AudioOutputMode: 0
@@ -421,7 +426,7 @@ VideoPlayer:
   m_EnabledAudioTracks: 01
   m_DirectAudioMutes: 00
   m_ControlledAudioTrackCount: 1
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_SkipOnDrop: 1
   m_Looping: 1
   m_WaitForFirstFrame: 1
@@ -442,6 +447,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1920021083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920021080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1f5254574ff36429f8138513677ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoFondoWebGL
+  nombreVideoStreamingAssets: VideoMenu.mp4
 --- !u!1001 &1861430217372151366
 PrefabInstance:
   m_ObjectHideFlags: 0

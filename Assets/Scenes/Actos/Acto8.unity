@@ -388,11 +388,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1237593243161463999, guid: cb25e4acc8a09e945a84263b0f7b806c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.98946
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1237593243161463999, guid: cb25e4acc8a09e945a84263b0f7b806c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9746177
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1237593243161463999, guid: cb25e4acc8a09e945a84263b0f7b806c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -763,6 +763,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 659789100007764729, guid: 79263a01831706341bcab52b87f58703, type: 3}
+      propertyPath: puertaAsociada
+      value: 
+      objectReference: {fileID: 1188245112}
     - target: {fileID: 3125739498718395751, guid: 79263a01831706341bcab52b87f58703, type: 3}
       propertyPath: m_Name
       value: Interruptor
@@ -1230,11 +1234,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9170992741262933229, guid: 06952efff33af9744b95a885900515bc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.9129105
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9170992741262933229, guid: 06952efff33af9744b95a885900515bc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.006104
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 9170992741262933229, guid: 06952efff33af9744b95a885900515bc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1281,17 +1285,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1932153013326831216, guid: 9e064361c7d5e0247946b5a82f78078d, type: 3}
+      propertyPath: capaBasura.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1932153013326831216, guid: 9e064361c7d5e0247946b5a82f78078d, type: 3}
+      propertyPath: capaObstaculos.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 1932153013326831216, guid: 9e064361c7d5e0247946b5a82f78078d, type: 3}
+      propertyPath: puntosDeRuta.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1932153013326831216, guid: 9e064361c7d5e0247946b5a82f78078d, type: 3}
+      propertyPath: 'puntosDeRuta.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1528158891}
+    - target: {fileID: 1932153013326831216, guid: 9e064361c7d5e0247946b5a82f78078d, type: 3}
+      propertyPath: 'puntosDeRuta.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1539870672}
     - target: {fileID: 2431430830422629114, guid: 9e064361c7d5e0247946b5a82f78078d, type: 3}
       propertyPath: m_Name
       value: Rata
       objectReference: {fileID: 0}
     - target: {fileID: 4963022945259848963, guid: 9e064361c7d5e0247946b5a82f78078d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.037345
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4963022945259848963, guid: 9e064361c7d5e0247946b5a82f78078d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.0013714
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 4963022945259848963, guid: 9e064361c7d5e0247946b5a82f78078d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1414,6 +1438,11 @@ AudioSource:
   m_CorrespondingSourceObject: {fileID: 3843421295881092777, guid: 700d9eacedc195241987f6f3644b809e, type: 3}
   m_PrefabInstance: {fileID: 267062130}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1188245112 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 908365206812219135, guid: b20d8cd7852bf4d4aa6391b6643f36ba, type: 3}
+  m_PrefabInstance: {fileID: 570833656}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1456501958
 GameObject:
   m_ObjectHideFlags: 0
@@ -1428,7 +1457,7 @@ GameObject:
   - component: {fileID: 1456501962}
   - component: {fileID: 1456501961}
   - component: {fileID: 1456501960}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Muros
   m_TagString: Wall
   m_Icon: {fileID: 0}
@@ -2597,7 +2626,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 2
-      m_TileSpriteIndex: 2
+      m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -2841,11 +2870,15 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: b60b00e4e45dac148bb313106912b851, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: c4589c9075d3e514f9cfb10fcfbc75fc, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileSpriteArray:
   - m_RefCount: 16
     m_Data: {fileID: 2668699788738901775, guid: 91a62fc90eadfca4b854a458af55c83a, type: 3}
   - m_RefCount: 46
     m_Data: {fileID: -832084180665905106, guid: fd683e5e7ec17a8429cd7aa1863367a4, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: -8887364692430681888, guid: 2dba2c5ae3bd51648b9f6d984c427511, type: 3}
   m_TileMatrixArray:
@@ -2970,11 +3003,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6343883750366468323, guid: e4834e4f66f6b264ab8ad522ae23ec75, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.1072035
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6343883750366468323, guid: e4834e4f66f6b264ab8ad522ae23ec75, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.9227049
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 6343883750366468323, guid: e4834e4f66f6b264ab8ad522ae23ec75, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3154,8 +3187,8 @@ Tilemap:
   - first: {x: -3, y: -7, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -3174,8 +3207,8 @@ Tilemap:
   - first: {x: -1, y: -7, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -3394,8 +3427,8 @@ Tilemap:
   - first: {x: -7, y: -5, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -3434,8 +3467,8 @@ Tilemap:
   - first: {x: -3, y: -5, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -3674,8 +3707,8 @@ Tilemap:
   - first: {x: -7, y: -3, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -3714,8 +3747,8 @@ Tilemap:
   - first: {x: -3, y: -3, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -4234,8 +4267,8 @@ Tilemap:
   - first: {x: -7, y: 1, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -4274,8 +4307,8 @@ Tilemap:
   - first: {x: -3, y: 1, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -4294,8 +4327,8 @@ Tilemap:
   - first: {x: -1, y: 1, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -4373,14 +4406,14 @@ Tilemap:
       m_AllTileFlags: 1073741825
   m_AnimatedTiles: {}
   m_TileAssetArray:
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 126
+  - m_RefCount: 9
+    m_Data: {fileID: 11400000, guid: 8660f6fc1c3465b44be5b7df6dd815f8, type: 2}
+  - m_RefCount: 117
     m_Data: {fileID: 11400000, guid: f60ab83398bbed346b841e2dfa390f31, type: 2}
   m_TileSpriteArray:
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 126
+  - m_RefCount: 9
+    m_Data: {fileID: 3011370846509554478, guid: ee13dd2cdcf1f744e8502a22b32195c0, type: 3}
+  - m_RefCount: 117
     m_Data: {fileID: -4316708971568115744, guid: d4bebc756cc38704ca530297258ee699, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 126
@@ -4561,15 +4594,15 @@ PrefabInstance:
     - target: {fileID: 5462932002807606817, guid: 788f3a9bd6043ef4183df40bfefcff30, type: 3}
       propertyPath: guion.Array.data[0].expresionKate
       value: 
-      objectReference: {fileID: -4460989381285063035, guid: cf2011cfa80aa0344a113ec8551d9ca0, type: 3}
+      objectReference: {fileID: -8023563531345177523, guid: 301a07597c42fb94bae55cbe6182b5c6, type: 3}
     - target: {fileID: 5462932002807606817, guid: 788f3a9bd6043ef4183df40bfefcff30, type: 3}
       propertyPath: guion.Array.data[1].expresionKate
       value: 
-      objectReference: {fileID: 7587465238166565735, guid: 8fd5f936ba8adcc49a5e22a0e34bffbd, type: 3}
+      objectReference: {fileID: 5437008150470902363, guid: bf5794dc1be58ea4db3b0da881c22c4e, type: 3}
     - target: {fileID: 5462932002807606817, guid: 788f3a9bd6043ef4183df40bfefcff30, type: 3}
       propertyPath: guion.Array.data[2].expresionKate
       value: 
-      objectReference: {fileID: 5437008150470902363, guid: bf5794dc1be58ea4db3b0da881c22c4e, type: 3}
+      objectReference: {fileID: -8023563531345177523, guid: 301a07597c42fb94bae55cbe6182b5c6, type: 3}
     - target: {fileID: 8232369153152917932, guid: 788f3a9bd6043ef4183df40bfefcff30, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

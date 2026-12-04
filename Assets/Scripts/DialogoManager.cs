@@ -26,7 +26,8 @@ public class DialogoManager : MonoBehaviour
     public float multiplicadorMusicaAlHablar = 0.45f;
     private float volumenMusicaOriginal = 1f;
 
-    // NUEVO: Propiedad para saber si hay un diálogo o pista activa
+    // NUEVO: Propiedades para saber si hay un diálogo o pista activa
+    public static bool DialogoActivo { get; private set; }
     public bool EstaMostrandoDialogo { get; private set; }
 
     private UIDocument uiDocument;
@@ -67,8 +68,24 @@ public class DialogoManager : MonoBehaviour
         else
         {
             panelDialogo.style.display = DisplayStyle.None; // Ocultamos si no hay diálogo
-            EstaMostrandoDialogo = false;
+            EstablecerEstadoDialogo(false);
         }
+    }
+
+    private void OnDisable()
+    {
+        EstablecerEstadoDialogo(false);
+    }
+
+    private void OnDestroy()
+    {
+        EstablecerEstadoDialogo(false);
+    }
+
+    private void EstablecerEstadoDialogo(bool activo)
+    {
+        EstaMostrandoDialogo = activo;
+        DialogoActivo = activo;
     }
 
     // NUEVO: Disparador de pistas externo
@@ -83,7 +100,7 @@ public class DialogoManager : MonoBehaviour
 
     public void IniciarDialogo()
     {
-        EstaMostrandoDialogo = true; // NUEVO: Bloquea reinicios mientras se lee
+        EstablecerEstadoDialogo(true); // Bloquea movimiento, amenazas y reinicios mientras se lee
         panelDialogo.style.display = DisplayStyle.Flex;
         indiceLinea = 0;
 
@@ -178,7 +195,7 @@ public class DialogoManager : MonoBehaviour
     private void FinalizarDialogo()
     {
         panelDialogo.style.display = DisplayStyle.None;
-        EstaMostrandoDialogo = false; // NUEVO: Permite volver a activar pistas o diálogos
+        EstablecerEstadoDialogo(false); // Permite volver a moverse y activar pistas o diálogos
 
         // Detenemos la voz y restauramos el volumen original de la música
         if (voiceSource != null) voiceSource.Stop();

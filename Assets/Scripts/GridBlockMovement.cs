@@ -18,10 +18,16 @@ public class GridBlockMovement : MonoBehaviour
     [Header("Sonidos SFX")]
     public AudioClip sfxBasuraCorrecta;
 
+    public bool EstaOcupado { get; private set; }
+
     private bool isMoving = false;
     private bool yaReciclada = false;
     private bool yaHundida = false;
+    private Vector2 posicionInicial;
     private Vector2 startPosition;
+    private Vector3 escalaOriginal = Vector3.one;
+    private Quaternion rotacionOriginal = Quaternion.identity;
+    private Color colorOriginal = Color.white;
 
     private Rigidbody2D rb;
     private Collider2D col2D;
@@ -32,15 +38,25 @@ public class GridBlockMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         col2D = GetComponent<Collider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+
+        escalaOriginal = transform.localScale;
+        rotacionOriginal = transform.rotation;
+        if (spriteRenderer != null)
+        {
+            colorOriginal = spriteRenderer.color;
+        }
     }
 
     private void Start()
     {
-        startPosition = transform.position;
+        posicionInicial = new Vector2(Mathf.Round(transform.position.x), Mathf.Round(transform.position.y));
+        startPosition = posicionInicial;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (EstaOcupado) return;
+
         if (!esPiedra && !yaReciclada && !string.IsNullOrEmpty(tachoCorrecto) && other.CompareTag(tachoCorrecto))
         {
             IniciarReciclaje(other.transform.position);
@@ -49,7 +65,7 @@ public class GridBlockMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (yaReciclada || yaHundida) return;
+        if (EstaOcupado || yaReciclada || yaHundida) return;
 
         if (collision.gameObject.CompareTag("Player") && !isMoving)
         {
@@ -113,8 +129,9 @@ public class GridBlockMovement : MonoBehaviour
 
     private void IniciarReciclaje(Vector3 posicionTacho)
     {
-        if (yaReciclada) return;
+        if (yaReciclada || EstaOcupado) return;
 
+        EstaOcupado = true;
         yaReciclada = true;
         isMoving = true;
 
@@ -264,8 +281,9 @@ public class GridBlockMovement : MonoBehaviour
 
     public void HundirEnBache(Bache bache)
     {
-        if (!esPiedra || yaHundida || bache == null || bache.estaTapado) return;
+        if (!esPiedra || EstaOcupado || yaHundida || bache == null || bache.estaTapado) return;
 
+        EstaOcupado = true;
         yaHundida = true;
         isMoving = true;
 
@@ -278,6 +296,208 @@ public class GridBlockMovement : MonoBehaviour
         bache.RellenarConPiedra(spritePiedra);
 
         StartCoroutine(RutinaHundimientoPiedra(bache.transform.position));
+    }
+
+    public void ProcesarDesintegracionEnAcido()
+    {
+        if (esPiedra || EstaOcupado || yaReciclada) return;
+
+        StartCoroutine(RutinaDesintegracionEnAcido());
+    }
+
+    private IEnumerator RutinaDesintegracionEnAcido()
+    {
+        EstaOcupado = true;
+        isMoving = true;
+
+        if (col2D != null)
+        {
+            col2D.enabled = false;
+        }
+
+        Vector3 escalaInicio = transform.localScale;
+        Color colorInicio = spriteRenderer != null ? spriteRenderer.color : colorOriginal;
+        Color colorAcido = new Color(0.45f, 1f, 0.25f, 0f);
+        const float duracion = 0.35f;
+        float tiempo = 0f;
+
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracion);
+
+            transform.localScale = Vector3.Lerp(escalaInicio, Vector3.zero, t);
+
+            if (spriteRenderer != null)
+            {
+                Color tintado = Color.Lerp(colorInicio, new Color(0.45f, 1f, 0.25f, colorInicio.a), Mathf.Clamp01(t * 2f));
+                tintado.a = Mathf.Lerp(colorInicio.a, colorAcido.a, t);
+                spriteRenderer.color = tintado;
+            }
+
+            yield return null;
+        }
+
+        transform.localScale = Vector3.zero;
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = colorAcido;
+        }
+
+        PlayerHealth saludJugador = FindFirstObjectByType<PlayerHealth>();
+        if (saludJugador != null)
+        {
+            saludJugador.RecibirDano(transform.position, aplicarEmpuje: false, ignorarInvulnerabilidad: true);
+            if (!saludJugador.EstaVivo)
+            {
+                yield break;
+            }
+        }
+
+        GameManager gm = FindFirstObjectByType<GameManager>();
+        if (gm != null && gm.JuegoTerminado)
+        {
+            yield break;
+        }
+
+        yield return StartCoroutine(ReaparecerEnPosicionInicial());
+    }
+
+    public void ProcesarCaidaEnBache()
+    {
+        if (esPiedra || EstaOcupado || yaReciclada) return;
+
+        StartCoroutine(RutinaCaidaEnBache());
+    }
+
+    private IEnumerator RutinaCaidaEnBache()
+    {
+        EstaOcupado = true;
+        isMoving = true;
+
+        if (col2D != null)
+        {
+            col2D.enabled = false;
+        }
+
+        Vector3 posicionInicio = transform.position;
+        Vector3 escalaInicio = transform.localScale;
+        Quaternion rotacionInicio = transform.rotation;
+        Quaternion rotacionDestino = rotacionInicio * Quaternion.Euler(0f, 0f, -35f);
+        Color colorInicio = spriteRenderer != null ? spriteRenderer.color : colorOriginal;
+        Color colorOscuro = new Color(0.15f, 0.15f, 0.2f, 0f);
+
+        const float duracion = 0.3f;
+        float tiempo = 0f;
+
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracion);
+
+            transform.position = Vector3.Lerp(posicionInicio, posicionInicio + new Vector3(0f, -0.12f, 0f), t);
+            if (rb != null)
+            {
+                rb.position = transform.position;
+            }
+
+            transform.localScale = Vector3.Lerp(escalaInicio, Vector3.zero, t);
+            transform.rotation = Quaternion.Lerp(rotacionInicio, rotacionDestino, t);
+
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = Color.Lerp(colorInicio, colorOscuro, t);
+            }
+
+            yield return null;
+        }
+
+        transform.localScale = Vector3.zero;
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = colorOscuro;
+        }
+
+        GameManager gm = FindFirstObjectByType<GameManager>();
+        bool seDisparoGameOver = gm != null && gm.RegistrarCaidaBasuraEnBache();
+        if (seDisparoGameOver)
+        {
+            yield break;
+        }
+
+        yield return StartCoroutine(ReaparecerEnPosicionInicial());
+    }
+
+    private IEnumerator ReaparecerEnPosicionInicial()
+    {
+        while (EstaPosicionInicialOcupada())
+        {
+            GameManager gmEspera = FindFirstObjectByType<GameManager>();
+            if (gmEspera != null && gmEspera.JuegoTerminado)
+            {
+                yield break;
+            }
+
+            yield return new WaitForSeconds(0.15f);
+        }
+
+        transform.position = posicionInicial;
+        if (rb != null)
+        {
+            rb.position = posicionInicial;
+        }
+
+        transform.rotation = rotacionOriginal;
+        transform.localScale = Vector3.zero;
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = colorOriginal;
+        }
+
+        if (col2D != null)
+        {
+            col2D.enabled = true;
+        }
+
+        const float duracionPopIn = 0.2f;
+        float tiempo = 0f;
+
+        while (tiempo < duracionPopIn)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracionPopIn);
+            transform.localScale = Vector3.Lerp(Vector3.zero, escalaOriginal, t);
+            yield return null;
+        }
+
+        transform.localScale = escalaOriginal;
+        isMoving = false;
+        EstaOcupado = false;
+    }
+
+    private bool EstaPosicionInicialOcupada()
+    {
+        GameObject jugador = GameObject.FindGameObjectWithTag("Player");
+        if (jugador != null && jugador.activeInHierarchy && Vector2.Distance(jugador.transform.position, posicionInicial) < 0.45f)
+        {
+            return true;
+        }
+
+        GridBlockMovement[] bloques = FindObjectsByType<GridBlockMovement>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        for (int i = 0; i < bloques.Length; i++)
+        {
+            GridBlockMovement otro = bloques[i];
+            if (otro == null || otro == this) continue;
+            if (otro.col2D != null && !otro.col2D.enabled) continue;
+
+            if (Vector2.Distance(otro.transform.position, posicionInicial) < 0.45f)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private IEnumerator RutinaHundimientoPiedra(Vector3 posicionBache)

@@ -777,7 +777,7 @@ Transform:
   m_GameObject: {fileID: 635400337}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.95, y: 2.6, z: 0}
+  m_LocalPosition: {x: -5.38, y: 2.6, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -938,7 +938,7 @@ GameObject:
   - component: {fileID: 1456501962}
   - component: {fileID: 1456501961}
   - component: {fileID: 1456501960}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Muros
   m_TagString: Wall
   m_Icon: {fileID: 0}

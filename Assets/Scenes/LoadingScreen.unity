@@ -175,6 +175,15 @@ MonoBehaviour:
     textoConsejo: Verifica cada boton y puerta
   - imagenYua: {fileID: -2197155061935900353, guid: 60f402e89899a704aa8cb4fb51826f4c, type: 3}
     textoConsejo: Cuidado donde cae la basura
+  - imagenYua: {fileID: -6255568789289567553, guid: bb5017a2ef1b59e4fbd623a038c4ae8f, type: 3}
+    textoConsejo: "\xBFAtascado? Presiona [E] junto a una baliza para recibir una
+      pista de Kate."
+  - imagenYua: {fileID: 2958944741881778833, guid: f80eb9992dece864d99b87327e6c5878, type: 3}
+    textoConsejo: 'Cuidado con las esquinas: si atascas una caja, puedes reiniciar
+      desde Pausa.'
+  - imagenYua: {fileID: 6620570638328996004, guid: cce1c82ac933e5b4185edc1926c089be, type: 3}
+    textoConsejo: Cada residuo va en el tacho de su color, y un mismo tacho recibe
+      varias cajas.
 --- !u!114 &506069932
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -44,6 +44,12 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (DialogoManager.DialogoActivo)
+        {
+            DetenerAnimaciones();
+            return;
+        }
+
         if (isMoving || estaSiendoEmpujado || Time.timeScale == 0f) return;
 
         Vector2 rawInput = moveAction.ReadValue<Vector2>();
@@ -75,29 +81,26 @@ public class PlayerMovement : MonoBehaviour
             Collider2D basuraCol = Physics2D.OverlapCircle(targetPos, radioChequeo, capaBasura);
             Transform cajaAEmujar = null;
             Vector2 destinoCaja = Vector2.zero;
-            Bache bacheARellenar = null;
+            Bache bacheEnDestino = null;
+            TrampaAcido acidoEnDestino = null;
 
             if (basuraCol != null)
             {
-                destinoCaja = targetPos + movement;
                 GridBlockMovement bloque = basuraCol.GetComponent<GridBlockMovement>();
-                Bache bacheEnDestino = ObtenerBacheAbierto(destinoCaja);
 
-                if (bacheEnDestino != null)
+                // Si el bloque está ocupado (disolviéndose, cayendo o reapareciendo), ignorarlo para empuje
+                if (bloque != null && bloque.EstaOcupado)
                 {
-                    if (bloque == null || !bloque.esPiedra)
-                    {
-                        // La basura normal no puede pasar sobre baches abiertos
-                        ReproducirChoquePared();
-                        DetenerAnimaciones();
-                        rb.MovePosition(posicionBase);
-                        return;
-                    }
-
-                    bacheARellenar = bacheEnDestino;
+                    DetenerAnimaciones();
+                    rb.MovePosition(posicionBase);
+                    return;
                 }
 
-                if (EstaBloqueadoParaCaja(destinoCaja, bacheARellenar))
+                destinoCaja = targetPos + movement;
+                bacheEnDestino = ObtenerBacheAbierto(destinoCaja);
+                acidoEnDestino = ObtenerTrampaAcido(destinoCaja);
+
+                if (EstaBloqueadoParaCaja(destinoCaja, bacheEnDestino))
                 {
                     ReproducirChoquePared();
                     DetenerAnimaciones();
@@ -114,7 +117,7 @@ public class PlayerMovement : MonoBehaviour
             }
 
             animator.SetFloat("Speed", 1f);
-            StartCoroutine(MoveToGridPosition(posicionBase, targetPos, cajaAEmujar, targetPos, destinoCaja, bacheARellenar));
+            StartCoroutine(MoveToGridPosition(posicionBase, targetPos, cajaAEmujar, targetPos, destinoCaja, bacheEnDestino, acidoEnDestino));
         }
         else
         {
@@ -137,6 +140,20 @@ public class PlayerMovement : MonoBehaviour
             if (bache != null && !bache.estaTapado)
             {
                 return bache;
+            }
+        }
+        return null;
+    }
+
+    private TrampaAcido ObtenerTrampaAcido(Vector2 posicion)
+    {
+        Collider2D[] hits = Physics2D.OverlapCircleAll(posicion, radioChequeo);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            TrampaAcido acido = hits[i].GetComponent<TrampaAcido>();
+            if (acido != null)
+            {
+                return acido;
             }
         }
         return null;
@@ -165,7 +182,7 @@ public class PlayerMovement : MonoBehaviour
         SFXManager.Reproducir(sfxChoquePared);
     }
 
-    private IEnumerator MoveToGridPosition(Vector2 startPos, Vector2 targetPos, Transform caja, Vector2 cajaStart, Vector2 cajaTarget, Bache bacheARellenar = null)
+    private IEnumerator MoveToGridPosition(Vector2 startPos, Vector2 targetPos, Transform caja, Vector2 cajaStart, Vector2 cajaTarget, Bache bacheEnDestino = null, TrampaAcido acidoEnDestino = null)
     {
         isMoving = true;
         Rigidbody2D cajaRb = caja != null ? caja.GetComponent<Rigidbody2D>() : null;
@@ -202,19 +219,28 @@ public class PlayerMovement : MonoBehaviour
             if (cajaRb != null) cajaRb.MovePosition(cajaTarget);
             else caja.position = cajaTarget;
 
-            if (bacheARellenar != null && !bacheARellenar.estaTapado)
+            GridBlockMovement bloque = caja.GetComponent<GridBlockMovement>();
+
+            if (bacheEnDestino != null && !bacheEnDestino.estaTapado)
             {
-                GridBlockMovement bloquePiedra = caja.GetComponent<GridBlockMovement>();
-                if (bloquePiedra != null)
+                if (bloque != null && bloque.esPiedra)
                 {
-                    bloquePiedra.HundirEnBache(bacheARellenar);
+                    bloque.HundirEnBache(bacheEnDestino);
+                }
+                else if (bloque != null && !bloque.esPiedra)
+                {
+                    bloque.ProcesarCaidaEnBache();
                 }
                 else
                 {
                     SpriteRenderer srPiedra = caja.GetComponent<SpriteRenderer>();
-                    bacheARellenar.RellenarConPiedra(srPiedra != null ? srPiedra.sprite : null);
+                    bacheEnDestino.RellenarConPiedra(srPiedra != null ? srPiedra.sprite : null);
                     Destroy(caja.gameObject);
                 }
+            }
+            else if (acidoEnDestino != null && bloque != null && !bloque.esPiedra && !bloque.EstaOcupado)
+            {
+                bloque.ProcesarDesintegracionEnAcido();
             }
         }
 

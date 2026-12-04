@@ -324,3 +324,43 @@
     margin: 0;
     padding: 0;
 }
+
+/* =========================================================
+   TEMPORIZADOR DE RETO (Reto 1: Contrarreloj)
+   ========================================================= */
+
+#PanelTemporizador {
+    position: absolute;
+    top: 72px;
+    align-self: center;
+    background-color: rgba(15, 25, 40, 0.88);
+    border-color: #5bc0be;
+    border-width: 2px;
+    border-radius: 18px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 22px;
+    padding-right: 22px;
+    justify-content: center;
+    align-items: center;
+    display: none;
+}
+
+#TxtTemporizador {
+    color: white;
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}
+
+#PanelTemporizador.tiempo-critico {
+    border-color: #e74c3c;
+    background-color: rgba(65, 14, 18, 0.9);
+}
+
+#PanelTemporizador.tiempo-critico #TxtTemporizador,
+#TxtTemporizador.tiempo-critico {
+    color: #e74c3c;
+}
